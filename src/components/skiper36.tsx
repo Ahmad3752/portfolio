@@ -386,11 +386,11 @@ const Skiper36 = () => {
       {/* Instructions */}
       <div>
         <div className="
-  absolute left-8 top-20 z-10 pl-6
+  absolute left-4 md:left-8 top-20 z-10 pl-4 md:pl-6
   rounded-sm
   bg-black/10
   px-3 py-2
-  font-mono text-6xl text-[#FFF]
+  font-mono text-2xl sm:text-4xl md:text-6xl text-[#FFF]
   backdrop-blur-sm
   border border-white/10
   border-l-[5px] border-l-red-700
@@ -401,23 +401,23 @@ const Skiper36 = () => {
         </div>
 
         <div className="
-  absolute left-8 top-60 z-10 pl-6
+  absolute left-4 md:left-8 top-36 sm:top-48 md:top-60 z-10 pl-4 md:pl-6
   rounded-sm
   bg-black/10
   px-3 py-2
-  font-mono text-4xl text-[#FFF]
+  font-mono text-xl sm:text-2xl md:text-4xl text-[#FFF]
   backdrop-blur-sm
   border border-white/10
   border-l-[5px] border-l-red-700
   shadow-[0_0_20px_rgba(220,38,38,0.15)]">
-          I&apos;m a <span className="mx-2 text-red-600 font-bold text-4xl">|</span><TextLoop className='font-mono text-4xl'>
+          I&apos;m a <span className="mx-2 text-red-600 font-bold">|</span><TextLoop className='font-mono text-xl sm:text-2xl md:text-4xl'>
             <span>AI/ML Engineer</span>
             <span>GenAI Developer</span>
             <span>Backend Engineer</span>
           </TextLoop>
         </div>
       </div>
-      <div className="absolute right-8 top-20 z-10 rounded-sm bg-black/10 px-3 py-2 font-mono text-sm text-[#FFD700] backdrop-blur-sm">
+      <div className="hidden md:block absolute right-8 top-20 z-10 rounded-sm bg-black/10 px-3 py-2 font-mono text-sm text-[#FFD700] backdrop-blur-sm">
         <strong>Click</strong>: add cube <strong>Shift + Click</strong>: remove
         cube
       </div>
@@ -446,11 +446,11 @@ const Skiper36 = () => {
         <div className="relative">
           <FloatingActions />
         </div>
-        <p className="max-w-3xl text-center text-xl leading-[1.1] bg-black/10">
+        <p className="max-w-3xl text-center text-sm md:text-xl leading-snug bg-black/10 px-4 md:px-0">
           AI/ML Engineer and Data Science student at NUST SEECS focused on building reliable AI systems, LLM applications, RAG pipelines, and MCP servers.
         </p>
-        <p className="max-w-2xl text-center text-sm leading-[1.1]">
-          I work across the AI and engineering stack — from model orchestration and evaluation <br />
+        <p className="max-w-2xl text-center text-xs md:text-sm leading-relaxed px-4 md:px-0">
+          I work across the AI and engineering stack — from model orchestration and evaluation
           to APIs, databases, containers, cloud deployment, and CI/CD.
         </p>
 

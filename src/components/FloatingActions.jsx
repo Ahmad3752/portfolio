@@ -10,9 +10,11 @@ import {
     FaGithubAlt,
 } from "react-icons/fa";
 import { Loader2 } from "lucide-react";
+import { useMediaQuery } from "@custom-react-hooks/use-media-query";
 
 export default function FloatingActions() {
     const [downloading, setDownloading] = useState(false);
+    const isMobile = useMediaQuery("(max-width: 639px)");
 
     const handleDownload = () => {
         if (downloading) return;
@@ -30,14 +32,15 @@ export default function FloatingActions() {
         }, 800);
     };
 
-    const ExpandButton = ({ icon, text, onClick, href }) => {
-        const isDownload = text?.toLowerCase().includes("download");
+    const ExpandButton = ({ icon, text, onClick, href, alwaysExpanded = false }) => {
+        // On mobile: all buttons are icon-only (40px). On desktop: alwaysExpanded buttons stay open.
+        const shouldExpand = !isMobile && alwaysExpanded;
 
         return (
             <motion.a
-                initial={isDownload ? "hover" : "rest"}
-                animate={isDownload ? "hover" : "rest"}
-                whileHover="hover"
+                initial={shouldExpand ? "hover" : "rest"}
+                animate={shouldExpand ? "hover" : "rest"}
+                whileHover={!isMobile ? "hover" : undefined}
                 variants={{
                     rest: { width: 40 },
                     hover: { width: 150 },
@@ -47,34 +50,37 @@ export default function FloatingActions() {
                 href={href}
                 target={href ? "_blank" : undefined}
                 rel={href ? "noopener noreferrer" : undefined}
-                className=" flex items-center overflow-hidden cursor-pointer h-10 bg-black/10 text-white rounded-sm border
-                 border-white/10 shadow-[0_4px_10px_rgba(255,255,255,0.15)] hover:scale-[1.03] transition-transform "
+                className="flex items-center overflow-hidden cursor-pointer h-10 bg-black/10 text-white rounded-sm border
+                 border-white/10 shadow-[0_4px_10px_rgba(255,255,255,0.15)] hover:scale-[1.03] transition-transform"
             >
                 {/* Icon */}
                 <div className="flex items-center justify-center min-w-[40px]">
                     {icon}
                 </div>
 
-                {/* Text */}
-                <motion.span
-                    variants={{
-                        rest: { opacity: 0, x: -6 },
-                        hover: { opacity: 1, x: 0 },
-                    }}
-                    transition={{ duration: 0.2, delay: 0.12 }}
-                    className="whitespace-nowrap pr-4 font-mono text-[13px]"
-                >
-                    {text}
-                </motion.span>
+                {/* Text — hidden on mobile */}
+                {!isMobile && (
+                    <motion.span
+                        variants={{
+                            rest: { opacity: 0, x: -6 },
+                            hover: { opacity: 1, x: 0 },
+                        }}
+                        transition={{ duration: 0.2, delay: 0.12 }}
+                        className="whitespace-nowrap pr-4 font-mono text-[13px]"
+                    >
+                        {text}
+                    </motion.span>
+                )}
             </motion.a>
         );
     };
 
     return (
-        <div className="fixed bottom-8 left-8 z-[9999] flex flex-row gap-3">
+        <div className="fixed bottom-6 left-4 sm:bottom-8 sm:left-8 z-[9999] flex flex-row gap-2 sm:gap-3">
             <ExpandButton
                 text={downloading ? "Downloading..." : "Download CV"}
                 onClick={handleDownload}
+                alwaysExpanded={true}
                 icon={
                     downloading ? (
                         <Loader2 size={22} className="animate-spin" />

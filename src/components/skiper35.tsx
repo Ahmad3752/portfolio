@@ -47,7 +47,7 @@ const Skiper35 = () => {
               animate={
                 isMobile
                   ? {
-                    height: selectedIndex === index ? "500px" : "4rem",
+                    height: selectedIndex === index ? "640px" : "4rem",
                     width: "100%",
                   }
                   : {
@@ -87,13 +87,13 @@ const Skiper35 = () => {
 
               {/* Description Section */}
               <motion.div
-                className="h-full p-6 flex flex-col"
+                className="h-full p-3 md:p-6 flex flex-col"
                 animate={{
                   opacity: selectedIndex === index ? 1 : 0,
                 }}
               >
                 {selectedIndex === index && (
-                  <div className="ml-20 h-full flex flex-col overflow-y-auto">
+                  <div className="ml-2 md:ml-20 h-full flex flex-col overflow-y-auto">
 
                     {/* Project image (DevLens only) */}
                     {project.image && (
