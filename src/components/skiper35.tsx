@@ -1,0 +1,170 @@
+"use client";
+
+import { useMediaQuery } from "@custom-react-hooks/use-media-query";
+import { AnimatePresence, motion } from "framer-motion";
+import React, { useState } from "react";
+import { projects as projectData } from "@/data/projects";
+
+const Skiper35 = () => {
+  const [selectedIndex, setSelectedIndex] = useState<number>(0);
+  const isMobile = useMediaQuery("(max-width: 767px)");
+
+  const allProjects = [...projectData.webApp];
+
+  return (
+    <section className="relative h-full w-full bg-[#121212] text-[#F1F1F1] overflow-hidden">
+
+      {/* Right Side Vertical Title */}
+      <motion.div
+        className="hidden md:flex absolute right-6 top-1/2 -translate-y-1/2 items-center justify-center pointer-events-none"
+        animate={{ y: [0, -20, 0] }}
+        transition={{
+          duration: .5,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
+      >
+        <h2 className="origin-center text-[6vw] font-extrabold tracking-widest uppercase select-none text-transparent stroke-text leading-[0.9]">
+          Featured <br /> Projects.
+        </h2>
+      </motion.div>
+
+      <div className="overflow-hidden md:h-full">
+        <motion.div className="mx-auto flex w-full flex-col md:h-full md:flex-row lg:min-w-[1600px]">
+          {allProjects.map((project, index) => (
+            <motion.div
+              key={index}
+              className="relative h-full w-full cursor-pointer border-0 border-white/30 lg:border-r"
+              onClick={isMobile ? () => setSelectedIndex(index) : undefined}
+              onMouseEnter={
+                !isMobile ? () => setSelectedIndex(index) : undefined
+              }
+              initial={
+                isMobile
+                  ? { height: "4rem", width: "100%" }
+                  : { width: "4rem", height: "100%" }
+              }
+              animate={
+                isMobile
+                  ? {
+                    height: selectedIndex === index ? "500px" : "4rem",
+                    width: "100%",
+                  }
+                  : {
+                    width: selectedIndex === index ? "50rem" : "4rem",
+                  }
+              }
+              transition={{ stiffness: 200, damping: 25, type: "spring" }}
+            >
+              {/* Title + Timeline */}
+              <motion.div
+                className="absolute bottom-6 left-6 flex w-max origin-bottom-left md:-rotate-90 md:origin-left justify-between gap-6 text-xl md:text-[1.8vw] font-semibold"
+                animate={{
+                  color:
+                    selectedIndex === index
+                      ? "#F1F1F1"
+                      : "rgba(241, 241, 241, 0.3)",
+                }}
+                transition={{ duration: 0.3 }}
+              >
+                <p className="w-full border-b py-2 md:w-auto md:border-0 md:py-0">
+                  {project.title}
+                </p>
+
+                <AnimatePresence>
+                  {selectedIndex === index && (
+                    <motion.p
+                      initial={{ opacity: 0, x: -20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={{ opacity: 0, x: -20 }}
+                      transition={{ duration: 0.3 }}
+                    >
+                      {project.timeline}
+                    </motion.p>
+                  )}
+                </AnimatePresence>
+              </motion.div>
+
+              {/* Description Section */}
+              <motion.div
+                className="h-full p-6 flex flex-col"
+                animate={{
+                  opacity: selectedIndex === index ? 1 : 0,
+                }}
+              >
+                {selectedIndex === index && (
+                  <div className="ml-20 h-full flex flex-col overflow-y-auto">
+
+                    {/* Project image (DevLens only) */}
+                    {project.image && (
+                      <div className="mt-6 mb-2">
+                        <img
+                          src={project.image}
+                          alt={project.title}
+                          className="rounded-sm max-h-40 w-auto object-cover opacity-85 border border-white/10"
+                        />
+                      </div>
+                    )}
+
+                    {/* Subtitle */}
+                    {project.subtitle && (
+                      <p className="mt-4 text-xs font-mono text-red-500 uppercase tracking-widest">
+                        {project.subtitle}
+                      </p>
+                    )}
+
+                    {/* Description */}
+                    <div className="mt-3">
+                      <p className="text-sm text-gray-300 leading-relaxed">
+                        {project.description}
+                      </p>
+                    </div>
+
+                    {/* Links */}
+                    <div className="mt-4 flex flex-wrap gap-2">
+                      {project.live && (
+                        <a
+                          href={project.live}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 rounded-sm border border-red-700/60 bg-red-700/10 px-3 py-1.5 text-xs font-mono text-red-400 hover:bg-red-700/20 transition-colors"
+                        >
+                          Live →
+                        </a>
+                      )}
+                      {project.github && (
+                        <a
+                          href={project.github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 rounded-sm border border-white/20 bg-white/5 px-3 py-1.5 text-xs font-mono text-gray-300 hover:bg-white/10 transition-colors"
+                        >
+                          GitHub →
+                        </a>
+                      )}
+                    </div>
+
+                    {/* Tech Stack at Bottom */}
+                    <div className="mt-auto flex flex-wrap gap-2 pb-6 pt-4">
+                      {project.techStack?.map((tech, i) => (
+                        <span
+                          key={i}
+                          className="rounded bg-white/10 px-2 py-1 text-xs"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+
+                  </div>
+                )}
+              </motion.div>
+            </motion.div>
+          ))}
+        </motion.div>
+      </div>
+    </section>
+  );
+};
+
+export { Skiper35 };
