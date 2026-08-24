@@ -39,7 +39,7 @@ const groups = [
 
 export default function Skills() {
   return (
-    <section className="w-full bg-[#121212] text-[#F1F1F1] py-24 px-6 md:px-16">
+    <section className="w-full bg-[var(--p-bg-primary)] text-[var(--p-text-primary)] py-24 px-6 md:px-16">
       {/* Section heading */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -72,7 +72,7 @@ export default function Skills() {
               )}
               <p
                 className={`font-mono text-xs uppercase tracking-[0.25em] ${
-                  group.accent ? "text-red-500" : "text-[#a4a4a4]"
+                  group.accent ? "text-red-500" : "text-[var(--p-text-secondary)]"
                 }`}
               >
                 {group.label}
@@ -86,8 +86,8 @@ export default function Skills() {
                   key={j}
                   className={`rounded px-2.5 py-1 text-xs font-mono ${
                     group.accent
-                      ? "bg-red-700/15 border border-red-700/30 text-red-300"
-                      : "bg-white/10 border border-white/10 text-gray-300"
+                      ? "bg-red-700/15 border border-red-700/30 text-red-500 dark:text-red-300"
+                      : "bg-[var(--p-pill-bg)] border border-[var(--p-card-border)] text-[var(--p-text-secondary)]"
                   }`}
                 >
                   {skill}

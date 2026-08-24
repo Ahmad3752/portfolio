@@ -9,12 +9,15 @@ import {
 import {
     FaGithubAlt,
 } from "react-icons/fa";
-import { Loader2 } from "lucide-react";
+import { Loader2, Sun, Moon } from "lucide-react";
 import { useMediaQuery } from "@custom-react-hooks/use-media-query";
+import { useTheme } from "next-themes";
 
 export default function FloatingActions() {
     const [downloading, setDownloading] = useState(false);
     const isMobile = useMediaQuery("(max-width: 639px)");
+    const { resolvedTheme, setTheme } = useTheme();
+    const isDark = (resolvedTheme ?? "dark") !== "light";
 
     const handleDownload = () => {
         if (downloading) return;
@@ -30,6 +33,10 @@ export default function FloatingActions() {
 
             setTimeout(() => setDownloading(false), 2000);
         }, 800);
+    };
+
+    const handleThemeToggle = () => {
+        setTheme(isDark ? "light" : "dark");
     };
 
     const ExpandButton = ({ icon, text, onClick, href, alwaysExpanded = false }) => {
@@ -50,8 +57,7 @@ export default function FloatingActions() {
                 href={href}
                 target={href ? "_blank" : undefined}
                 rel={href ? "noopener noreferrer" : undefined}
-                className="flex items-center overflow-hidden cursor-pointer h-10 bg-black/10 text-white rounded-sm border
-                 border-white/10 shadow-[0_4px_10px_rgba(255,255,255,0.15)] hover:scale-[1.03] transition-transform"
+                className="flex items-center overflow-hidden cursor-pointer h-10 bg-black/10 dark:bg-black/10 text-[var(--p-text-primary)] rounded-sm border border-[var(--p-card-border)] shadow-[0_4px_10px_var(--p-shadow-color)] hover:scale-[1.03] transition-transform"
             >
                 {/* Icon */}
                 <div className="flex items-center justify-center min-w-[40px]">
@@ -100,6 +106,12 @@ export default function FloatingActions() {
                 text="Contact"
                 href="mailto:ajaved.bsds23seecs@seecs.edu.pk"
                 icon={<HiMail size={22} />}
+            />
+
+            <ExpandButton
+                text={isDark ? "Light Mode" : "Dark Mode"}
+                onClick={handleThemeToggle}
+                icon={isDark ? <Sun size={22} /> : <Moon size={22} />}
             />
         </div>
     );

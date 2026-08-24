@@ -15,7 +15,7 @@ const fadeUp = {
 
 export default function Experience() {
   return (
-    <section className="w-full bg-[#0f0f0f] text-[#F1F1F1] py-24 px-6 md:px-16">
+    <section className="w-full bg-[var(--p-bg-deep)] text-[var(--p-text-primary)] py-24 px-6 md:px-16">
       {/* Section heading */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -35,7 +35,7 @@ export default function Experience() {
       {/* Timeline */}
       <div className="relative max-w-4xl">
         {/* Vertical line */}
-        <div className="absolute left-0 top-0 h-full w-px bg-white/10 hidden md:block" />
+        <div className="absolute left-0 top-0 h-full w-px bg-[var(--p-card-border)] hidden md:block" />
 
         <div className="flex flex-col gap-14">
           {experience.map((exp, i) => (
@@ -49,28 +49,28 @@ export default function Experience() {
               className="md:pl-10 relative"
             >
               {/* Timeline dot */}
-              <div className="absolute -left-[4.5px] top-2 hidden md:block w-2.5 h-2.5 rounded-full bg-red-700 border-2 border-[#0f0f0f]" />
+              <div className="absolute -left-[4.5px] top-2 hidden md:block w-2.5 h-2.5 rounded-full bg-red-700 border-2 border-[var(--p-dot-border)]" />
 
               {/* Header row */}
               <div className="flex flex-col md:flex-row md:items-baseline md:justify-between gap-1 mb-1">
                 <div>
-                  <h3 className="font-mono text-lg font-bold text-[#F1F1F1]">
+                  <h3 className="font-mono text-lg font-bold text-[var(--p-text-primary)]">
                     {exp.title}
                   </h3>
                   <p className="font-mono text-sm text-red-500">
                     {exp.company}
                     {exp.location && (
-                      <span className="text-[#a4a4a4] ml-2">· {exp.location}</span>
+                      <span className="text-[var(--p-text-secondary)] ml-2">· {exp.location}</span>
                     )}
                   </p>
                 </div>
-                <span className="font-mono text-xs text-[#a4a4a4] whitespace-nowrap">
+                <span className="font-mono text-xs text-[var(--p-text-secondary)] whitespace-nowrap">
                   {exp.timeline}
                 </span>
               </div>
 
               {/* Summary */}
-              <p className="text-sm text-gray-400 leading-relaxed mt-3 max-w-2xl">
+              <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed mt-3 max-w-2xl">
                 {exp.summary}
               </p>
 
@@ -78,7 +78,7 @@ export default function Experience() {
               {exp.highlights && exp.highlights.length > 0 && (
                 <ul className="mt-3 space-y-1.5">
                   {exp.highlights.map((h, j) => (
-                    <li key={j} className="flex items-start gap-2 text-sm text-gray-300">
+                    <li key={j} className="flex items-start gap-2 text-sm text-gray-600 dark:text-gray-300">
                       <span className="text-red-600 mt-0.5 shrink-0">›</span>
                       <span>{h}</span>
                     </li>
@@ -92,7 +92,7 @@ export default function Experience() {
                   {exp.techStack.map((tech, k) => (
                     <span
                       key={k}
-                      className="rounded bg-white/10 px-2 py-1 text-xs font-mono text-gray-300"
+                      className="rounded bg-[var(--p-pill-bg)] px-2 py-1 text-xs font-mono text-[var(--p-text-secondary)]"
                     >
                       {tech}
                     </span>
@@ -102,7 +102,7 @@ export default function Experience() {
 
               {/* Bottom border */}
               {i < experience.length - 1 && (
-                <div className="mt-12 border-b border-white/5 md:hidden" />
+                <div className="mt-12 border-b border-[var(--p-card-border)] md:hidden" />
               )}
             </motion.div>
           ))}

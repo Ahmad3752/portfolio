@@ -6,6 +6,8 @@ import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { TextLoop } from "../../components/motion-primitives/text-loop";
 import FloatingActions from "./FloatingActions";
+import { useMediaQuery } from "@custom-react-hooks/use-media-query";
+import { useTheme } from "next-themes";
 
 interface InteractiveMeshCanvasProps {
   className?: string;
@@ -148,8 +150,6 @@ const InteractiveMeshCanvas = ({
     const gridHelper = new THREE.GridHelper(
       gridSize,
       gridDivisions,
-      // textColor,
-      // textColor,
       "#000000", // center lines
       "#777777", // grid lines
     );
@@ -381,77 +381,110 @@ const InteractiveMeshCanvas = ({
 };
 
 const Skiper36 = () => {
-  return (
-    <div className="relative flex h-full w-full flex-col justify-end overflow-hidden bg-[#383838] text-[#383838]">
-      {/* Instructions */}
-      <div>
-        <div className="
-  absolute left-4 md:left-8 top-20 z-10 pl-4 md:pl-6
-  rounded-sm
-  bg-black/10
-  px-3 py-2
-  font-mono text-2xl sm:text-4xl md:text-6xl text-[#FFF]
-  backdrop-blur-sm
-  border border-white/10
-  border-l-[5px] border-l-red-700
-  shadow-[0_0_20px_rgba(220,38,38,0.15)]
-">
-          <span className="block">Hello, I&apos;m</span>
-          <span className="block">Ahmad Ali Javed</span>
-        </div>
+  const isMobile = useMediaQuery("(max-width: 767px)");
+  const { resolvedTheme } = useTheme();
+  const isDark = (resolvedTheme ?? "dark") !== "light";
 
-        <div className="
-  absolute left-4 md:left-8 top-36 sm:top-48 md:top-60 z-10 pl-4 md:pl-6
-  rounded-sm
-  bg-black/10
-  px-3 py-2
-  font-mono text-xl sm:text-2xl md:text-4xl text-[#FFF]
-  backdrop-blur-sm
-  border border-white/10
-  border-l-[5px] border-l-red-700
-  shadow-[0_0_20px_rgba(220,38,38,0.15)]">
-          I&apos;m a <span className="mx-2 text-red-600 font-bold">|</span><TextLoop className='font-mono text-xl sm:text-2xl md:text-4xl'>
-            <span>AI/ML Engineer</span>
-            <span>GenAI Developer</span>
-            <span>Backend Engineer</span>
-          </TextLoop>
-        </div>
+  // Canvas colors adapt to theme
+  const canvasBg = isDark ? "#141414" : "#e3ddd6";
+  const canvasCubeColor = isDark ? "#666666" : "#9c9490";
+  const canvasRollOver = isDark ? "#000000" : "#5c5650";
+
+  return (
+    <div
+      className="relative flex h-full w-full flex-col justify-end overflow-hidden text-[var(--p-text-primary)]"
+      style={{ backgroundColor: "var(--p-bg-wrapper)" }}
+    >
+      {/* Name card */}
+      <div
+        className="
+          absolute left-4 md:left-8 top-20 z-10 pl-4 md:pl-6
+          rounded-sm
+          bg-black/10
+          px-3 py-2
+          font-mono text-2xl sm:text-4xl md:text-6xl text-[#FFF]
+          backdrop-blur-sm
+          border border-[var(--p-card-border)]
+          border-l-[5px] border-l-red-700
+          shadow-[0_0_20px_rgba(220,38,38,0.15)]
+        "
+      >
+        <span className="block">Hello, I&apos;m</span>
+        <span className="block">Ahmad Ali Javed</span>
       </div>
+
+      {/* Role card */}
+      <div
+        className="
+          absolute left-4 md:left-8 top-36 sm:top-48 md:top-60 z-10 pl-4 md:pl-6
+          rounded-sm
+          bg-black/10
+          px-3 py-2
+          font-mono text-xl sm:text-2xl md:text-4xl text-[#FFF]
+          backdrop-blur-sm
+          border border-[var(--p-card-border)]
+          border-l-[5px] border-l-red-700
+          shadow-[0_0_20px_rgba(220,38,38,0.15)]
+        "
+      >
+        I&apos;m a <span className="mx-2 text-red-600 font-bold">|</span>
+        <TextLoop className="font-mono text-xl sm:text-2xl md:text-4xl">
+          <span>AI/ML Engineer</span>
+          <span>GenAI Developer</span>
+          <span>Backend Engineer</span>
+        </TextLoop>
+      </div>
+
+      {/* Desktop cube instructions */}
       <div className="hidden md:block absolute right-8 top-20 z-10 rounded-sm bg-black/10 px-3 py-2 font-mono text-sm text-[#FFD700] backdrop-blur-sm">
         <strong>Click</strong>: add cube <strong>Shift + Click</strong>: remove
         cube
       </div>
 
-
-      <div className="absolute top-0 h-full w-full ">
-        {/* Canvas container — enableZoom disabled so scroll wheel scrolls the page */}
-        <InteractiveMeshCanvas
-          backgroundColor="#141414"
-          textColor="#ffffff/50"
-          cubeColor="#666666"
-          rollOverColor="#000000"
-          cubeSize={30}
-          gridSize={800}
-          initialCubesCount={8}
-          enablePan={true}
-          enableZoom={false}
-          enableRotate={true}
-        />
-      </div>
+      {/* Background — canvas on desktop, photo on mobile */}
+      {isMobile ? (
+        <div className="absolute inset-0">
+          <img
+            src="/Ahmad_ali_profile.png"
+            alt="Ahmad Ali Javed"
+            className="h-full w-full object-cover object-top"
+          />
+          {/* Gradient overlay for text readability */}
+          <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/20 to-black/70" />
+        </div>
+      ) : (
+        <div className="absolute top-0 h-full w-full">
+          <InteractiveMeshCanvas
+            backgroundColor={canvasBg}
+            textColor="#ffffff/50"
+            cubeColor={canvasCubeColor}
+            rollOverColor={canvasRollOver}
+            cubeSize={30}
+            gridSize={800}
+            initialCubesCount={8}
+            enablePan={true}
+            enableZoom={false}
+            enableRotate={true}
+          />
+        </div>
+      )}
 
       <div className="pointer-events-none absolute bottom-0 left-0 h-2/3 w-full" />
-      {/* Footer */}
-      <div className="z-90 absolute bottom-6 flex w-full flex-col items-center justify-center gap-5 text-[#a4a4a4]">
 
+      {/* Footer */}
+      <div className="z-90 absolute bottom-6 flex w-full flex-col items-center justify-center gap-5 text-[var(--p-text-secondary)]">
         <div className="relative">
           <FloatingActions />
         </div>
-        <p className="max-w-3xl text-center text-sm md:text-xl leading-snug bg-black/10 px-4 md:px-0">
-          AI/ML Engineer and Data Science student at NUST SEECS focused on building reliable AI systems, LLM applications, RAG pipelines, and MCP servers.
+        <p className="max-w-3xl text-center text-sm md:text-xl leading-snug bg-black/10 px-4 md:px-0 text-[#a4a4a4]">
+          AI/ML Engineer and Data Science student at NUST SEECS focused on
+          building reliable AI systems, LLM applications, RAG pipelines, and MCP
+          servers.
         </p>
-        <p className="max-w-2xl text-center text-xs md:text-sm leading-relaxed px-4 md:px-0">
-          I work across the AI and engineering stack — from model orchestration and evaluation
-          to APIs, databases, containers, cloud deployment, and CI/CD.
+        <p className="max-w-2xl text-center text-xs md:text-sm leading-relaxed px-4 md:px-0 text-[#a4a4a4]">
+          I work across the AI and engineering stack — from model orchestration
+          and evaluation to APIs, databases, containers, cloud deployment, and
+          CI/CD.
         </p>
 
         {/* Scroll indicator */}
@@ -460,9 +493,23 @@ const Skiper36 = () => {
           animate={{ y: [0, 8, 0] }}
           transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
         >
-          <span className="font-mono text-[10px] uppercase tracking-widest">scroll</span>
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" className="text-[#a4a4a4]">
-            <path d="M7 1v12M1 7l6 6 6-6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+          <span className="font-mono text-[10px] uppercase tracking-widest">
+            scroll
+          </span>
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 14 14"
+            fill="none"
+            className="text-[#a4a4a4]"
+          >
+            <path
+              d="M7 1v12M1 7l6 6 6-6"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
           </svg>
         </motion.div>
       </div>
@@ -471,4 +518,3 @@ const Skiper36 = () => {
 };
 
 export { Skiper36 };
-
