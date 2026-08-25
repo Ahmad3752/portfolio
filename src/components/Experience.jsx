@@ -15,7 +15,7 @@ const fadeUp = {
 
 export default function Experience() {
   return (
-    <section className="w-full bg-[var(--p-bg-deep)] text-[var(--p-text-primary)] py-24 px-6 md:px-16">
+    <section className="w-full bg-[var(--p-bg-deep)] text-[var(--p-text-primary)] pt-7 pb-24 md:py-24 px-6 md:px-16">
       {/* Section heading */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}

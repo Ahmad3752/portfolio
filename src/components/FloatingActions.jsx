@@ -82,7 +82,7 @@ export default function FloatingActions() {
     };
 
     return (
-        <div className="fixed bottom-6 left-4 sm:bottom-8 sm:left-8 z-[9999] flex flex-row gap-2 sm:gap-3">
+        <div className="fixed bottom-6 left-4 sm:bottom-8 sm:left-8 z-[9999] hidden sm:flex flex-row gap-2 sm:gap-3">
             <ExpandButton
                 text={downloading ? "Downloading..." : "Download CV"}
                 onClick={handleDownload}

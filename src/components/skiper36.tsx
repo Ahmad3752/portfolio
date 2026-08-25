@@ -6,6 +6,8 @@ import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { TextLoop } from "../../components/motion-primitives/text-loop";
 import FloatingActions from "./FloatingActions";
+import { FaGithubAlt, FaLinkedinIn } from "react-icons/fa";
+import { HiMail, HiOutlineDocumentDownload } from "react-icons/hi";
 import { useMediaQuery } from "@custom-react-hooks/use-media-query";
 import { useTheme } from "next-themes";
 
@@ -390,6 +392,128 @@ const Skiper36 = () => {
   const canvasCubeColor = isDark ? "#666666" : "#9c9490";
   const canvasRollOver = isDark ? "#000000" : "#5c5650";
 
+  // ── Mobile: compact centered layout ──────────────────────────────────────
+  if (isMobile) {
+    return (
+      <div
+        className="relative flex flex-col items-center justify-center min-h-full w-full px-6 py-8 text-center"
+        style={{ backgroundColor: "var(--p-bg-wrapper)" }}
+      >
+        {/* Profile photo — rounded square */}
+        <div className="mb-5 h-44 w-40 rounded-2xl overflow-hidden border border-[var(--p-card-border)] shadow-[0_0_20px_rgba(220,38,38,0.15)]">
+          <img
+            src="/Ahmad_ali_profile.png"
+            alt="Ahmad Ali Javed"
+            className="h-full w-full object-cover object-top"
+          />
+        </div>
+
+        {/* Hello, I'm */}
+        <span className="font-mono text-sm text-[var(--p-text-secondary)] mb-1">
+          Hello, I&apos;m
+        </span>
+
+        {/* Name — accent on "Javed" */}
+        <h1 className="font-mono text-4xl font-bold text-[var(--p-text-primary)] leading-tight mb-2">
+          Ahmad Ali <span className="text-red-600">Javed</span>
+        </h1>
+
+        {/* Red divider */}
+        <div className="w-14 h-px bg-red-700 mb-3" />
+
+        {/* I'm a [role] */}
+        <p className="font-mono text-base text-[var(--p-text-secondary)] mb-1">
+          I&apos;m a
+        </p>
+        <div className="font-mono text-xl font-bold text-red-600 mb-5">
+          <TextLoop>
+            <span>AI/ML Engineer</span>
+            <span>GenAI Developer</span>
+            <span>Backend Engineer</span>
+          </TextLoop>
+        </div>
+
+        {/* Bio */}
+        <p className="text-sm text-[#a4a4a4] max-w-xs leading-snug mb-8 px-2">
+          AI/ML Engineer and Data Science student at NUST SEECS focused on
+          building reliable AI systems, LLM applications, RAG pipelines, and
+          MCP servers.
+        </p>
+
+        {/* Social icon row */}
+        <div className="flex items-center gap-3 mb-6">
+          <a
+            href="https://github.com/Ahmad3752"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex h-10 w-10 items-center justify-center rounded-sm border border-[var(--p-card-border)] bg-black/10 text-[var(--p-text-primary)]"
+          >
+            <FaGithubAlt size={20} />
+          </a>
+          {/* Update href to your LinkedIn profile URL */}
+          <a
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex h-10 w-10 items-center justify-center rounded-sm border border-[var(--p-card-border)] bg-black/10 text-[var(--p-text-primary)]"
+          >
+            <FaLinkedinIn size={20} />
+          </a>
+          <a
+            href="mailto:ajaved.bsds23seecs@seecs.edu.pk"
+            className="flex h-10 w-10 items-center justify-center rounded-sm border border-[var(--p-card-border)] bg-black/10 text-[var(--p-text-primary)]"
+          >
+            <HiMail size={20} />
+          </a>
+          <a
+            href="/ahmad_ali_.pdf"
+            download="Ahmad-Ali-Javed-CV.pdf"
+            className="flex h-10 w-10 items-center justify-center rounded-sm border border-[var(--p-card-border)] bg-black/10 text-[var(--p-text-primary)]"
+          >
+            <HiOutlineDocumentDownload size={20} />
+          </a>
+        </div>
+
+        {/* CTA button */}
+        <button
+          onClick={() =>
+            window.scrollBy({ top: window.innerHeight, behavior: "smooth" })
+          }
+          className="mb-8 px-7 py-2.5 border border-red-600 text-red-600 font-mono text-sm rounded-sm hover:bg-red-600 hover:text-white transition-colors"
+        >
+          Explore My Work
+        </button>
+
+        {/* Scroll Down indicator */}
+        <motion.div
+          className="flex flex-col items-center gap-1 opacity-40 pointer-events-none"
+          animate={{ y: [0, 8, 0] }}
+          transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+        >
+          <span className="font-mono text-[10px] uppercase tracking-widest text-[#a4a4a4]">
+            Scroll Down
+          </span>
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 14 14"
+            fill="none"
+            className="text-[#a4a4a4]"
+          >
+            <path
+              d="M7 1v12M1 7l6 6 6-6"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </motion.div>
+      </div>
+    );
+  }
+
+  // ── Desktop: original layout (unchanged) ─────────────────────────────────
   return (
     <div
       className="relative flex h-full w-full flex-col justify-end overflow-hidden text-[var(--p-text-primary)]"
@@ -441,33 +565,21 @@ const Skiper36 = () => {
         cube
       </div>
 
-      {/* Background — canvas on desktop, photo on mobile */}
-      {isMobile ? (
-        <div className="absolute inset-0">
-          <img
-            src="/Ahmad_ali_profile.png"
-            alt="Ahmad Ali Javed"
-            className="h-full w-full object-cover object-top"
-          />
-          {/* Gradient overlay for text readability */}
-          <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/20 to-black/70" />
-        </div>
-      ) : (
-        <div className="absolute top-0 h-full w-full">
-          <InteractiveMeshCanvas
-            backgroundColor={canvasBg}
-            textColor="#ffffff/50"
-            cubeColor={canvasCubeColor}
-            rollOverColor={canvasRollOver}
-            cubeSize={30}
-            gridSize={800}
-            initialCubesCount={8}
-            enablePan={true}
-            enableZoom={false}
-            enableRotate={true}
-          />
-        </div>
-      )}
+      {/* Background — canvas */}
+      <div className="absolute top-0 h-full w-full">
+        <InteractiveMeshCanvas
+          backgroundColor={canvasBg}
+          textColor="#ffffff/50"
+          cubeColor={canvasCubeColor}
+          rollOverColor={canvasRollOver}
+          cubeSize={30}
+          gridSize={800}
+          initialCubesCount={8}
+          enablePan={true}
+          enableZoom={false}
+          enableRotate={true}
+        />
+      </div>
 
       <div className="pointer-events-none absolute bottom-0 left-0 h-2/3 w-full" />
 
