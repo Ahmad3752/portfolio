@@ -8,6 +8,7 @@ import { TextLoop } from "../../components/motion-primitives/text-loop";
 import FloatingActions from "./FloatingActions";
 import { FaGithubAlt, FaLinkedinIn } from "react-icons/fa";
 import { HiMail, HiOutlineDocumentDownload } from "react-icons/hi";
+import { Sun, Moon } from "lucide-react";
 import { useMediaQuery } from "@custom-react-hooks/use-media-query";
 import { useTheme } from "next-themes";
 
@@ -384,7 +385,7 @@ const InteractiveMeshCanvas = ({
 
 const Skiper36 = () => {
   const isMobile = useMediaQuery("(max-width: 767px)");
-  const { resolvedTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
   const isDark = (resolvedTheme ?? "dark") !== "light";
 
   // Canvas colors adapt to theme
@@ -397,8 +398,25 @@ const Skiper36 = () => {
     return (
       <div
         className="relative flex flex-col items-center justify-center min-h-full w-full px-6 py-8 text-center"
-        style={{ backgroundColor: "var(--p-bg-wrapper)" }}
+        style={{ backgroundColor: "var(--p-bg-primary)" }}
       >
+        {/* Theme toggle — top-right */}
+        <button
+          onClick={() => setTheme(isDark ? "light" : "dark")}
+          className="absolute top-4 right-4 flex h-9 w-9 items-center justify-center rounded-sm border border-[var(--p-card-border)] bg-[var(--p-card-bg)] text-[var(--p-text-primary)]"
+          aria-label="Toggle theme"
+        >
+          {isDark ? <Sun size={18} /> : <Moon size={18} />}
+        </button>
+
+        {/* Hello, I'm + Name */}
+        <span className="font-mono text-sm text-[var(--p-text-secondary)] mb-1">
+          Hello, I&apos;m
+        </span>
+        <h1 className="font-mono text-4xl font-bold text-[var(--p-text-primary)] leading-tight mb-5">
+          Ahmad Ali <span className="text-red-600">Javed</span>
+        </h1>
+
         {/* Profile photo — rounded square */}
         <div className="mb-5 h-44 w-40 rounded-2xl overflow-hidden border border-[var(--p-card-border)] shadow-[0_0_20px_rgba(220,38,38,0.15)]">
           <img
@@ -407,16 +425,6 @@ const Skiper36 = () => {
             className="h-full w-full object-cover object-top"
           />
         </div>
-
-        {/* Hello, I'm */}
-        <span className="font-mono text-sm text-[var(--p-text-secondary)] mb-1">
-          Hello, I&apos;m
-        </span>
-
-        {/* Name — accent on "Javed" */}
-        <h1 className="font-mono text-4xl font-bold text-[var(--p-text-primary)] leading-tight mb-2">
-          Ahmad Ali <span className="text-red-600">Javed</span>
-        </h1>
 
         {/* Red divider */}
         <div className="w-14 h-px bg-red-700 mb-3" />
@@ -434,7 +442,7 @@ const Skiper36 = () => {
         </div>
 
         {/* Bio */}
-        <p className="text-sm text-[#a4a4a4] max-w-xs leading-snug mb-8 px-2">
+        <p className="text-sm text-[var(--p-text-secondary)] max-w-xs leading-snug mb-8 px-2">
           AI/ML Engineer and Data Science student at NUST SEECS focused on
           building reliable AI systems, LLM applications, RAG pipelines, and
           MCP servers.
@@ -446,7 +454,7 @@ const Skiper36 = () => {
             href="https://github.com/Ahmad3752"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex h-10 w-10 items-center justify-center rounded-sm border border-[var(--p-card-border)] bg-black/10 text-[var(--p-text-primary)]"
+            className="flex h-10 w-10 items-center justify-center rounded-sm border border-[var(--p-card-border)] bg-[var(--p-card-bg)] text-[var(--p-text-primary)]"
           >
             <FaGithubAlt size={20} />
           </a>
@@ -455,20 +463,20 @@ const Skiper36 = () => {
             href="#"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex h-10 w-10 items-center justify-center rounded-sm border border-[var(--p-card-border)] bg-black/10 text-[var(--p-text-primary)]"
+            className="flex h-10 w-10 items-center justify-center rounded-sm border border-[var(--p-card-border)] bg-[var(--p-card-bg)] text-[var(--p-text-primary)]"
           >
             <FaLinkedinIn size={20} />
           </a>
           <a
             href="mailto:ajaved.bsds23seecs@seecs.edu.pk"
-            className="flex h-10 w-10 items-center justify-center rounded-sm border border-[var(--p-card-border)] bg-black/10 text-[var(--p-text-primary)]"
+            className="flex h-10 w-10 items-center justify-center rounded-sm border border-[var(--p-card-border)] bg-[var(--p-card-bg)] text-[var(--p-text-primary)]"
           >
             <HiMail size={20} />
           </a>
           <a
             href="/ahmad_ali_.pdf"
             download="Ahmad-Ali-Javed-CV.pdf"
-            className="flex h-10 w-10 items-center justify-center rounded-sm border border-[var(--p-card-border)] bg-black/10 text-[var(--p-text-primary)]"
+            className="flex h-10 w-10 items-center justify-center rounded-sm border border-[var(--p-card-border)] bg-[var(--p-card-bg)] text-[var(--p-text-primary)]"
           >
             <HiOutlineDocumentDownload size={20} />
           </a>
@@ -490,7 +498,7 @@ const Skiper36 = () => {
           animate={{ y: [0, 8, 0] }}
           transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
         >
-          <span className="font-mono text-[10px] uppercase tracking-widest text-[#a4a4a4]">
+          <span className="font-mono text-[10px] uppercase tracking-widest text-[var(--p-text-muted)]">
             Scroll Down
           </span>
           <svg
@@ -498,7 +506,7 @@ const Skiper36 = () => {
             height="14"
             viewBox="0 0 14 14"
             fill="none"
-            className="text-[#a4a4a4]"
+            className="text-[var(--p-text-muted)]"
           >
             <path
               d="M7 1v12M1 7l6 6 6-6"
