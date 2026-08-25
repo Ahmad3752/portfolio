@@ -458,9 +458,8 @@ const Skiper36 = () => {
           >
             <FaGithubAlt size={20} />
           </a>
-          {/* Update href to your LinkedIn profile URL */}
           <a
-            href="#"
+            href="https://www.linkedin.com/in/ahmad-ali-javed"
             target="_blank"
             rel="noopener noreferrer"
             className="flex h-10 w-10 items-center justify-center rounded-sm border border-[var(--p-card-border)] bg-[var(--p-card-bg)] text-[var(--p-text-primary)]"
