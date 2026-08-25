@@ -1,5 +1,5 @@
 "use client";
-
+"page.js"
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 

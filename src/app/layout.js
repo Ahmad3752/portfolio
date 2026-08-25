@@ -1,3 +1,4 @@
+"layput.js"
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Providers } from "./providers";

@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# fish audio api key + tts script
+/fish_audio.md
+/generate-intro.ps1

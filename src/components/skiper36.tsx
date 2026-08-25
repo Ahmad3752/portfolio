@@ -1,18 +1,20 @@
 "use client";
 
-import React, { useEffect, useMemo, useRef } from "react";
-import { motion } from "framer-motion";
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { TextLoop } from "../../components/motion-primitives/text-loop";
 import FloatingActions from "./FloatingActions";
 import { FaGithubAlt, FaLinkedinIn } from "react-icons/fa";
 import { HiMail, HiOutlineDocumentDownload } from "react-icons/hi";
-import { Sun, Moon } from "lucide-react";
+import { Loader2, Moon, Pause, Sun, Volume2, X } from "lucide-react";
 import { useMediaQuery } from "@custom-react-hooks/use-media-query";
 import { useTheme } from "next-themes";
+import useVoiceIntro, { primeVoiceIntro } from "@/lib/useVoiceIntro";
 
 interface InteractiveMeshCanvasProps {
+
   className?: string;
   // Canvas props
   backgroundColor?: string;
@@ -254,7 +256,25 @@ const InteractiveMeshCanvas = ({
       }
     };
 
+    let downClientX = 0;
+    let downClientY = 0;
+
     const onPointerDown = (event: PointerEvent) => {
+      downClientX = event.clientX;
+      downClientY = event.clientY;
+    };
+
+    // Clicks resolve on pointerup so orbit-dragging doesn't spawn cubes
+    const onPointerUp = (event: PointerEvent) => {
+      if (
+        Math.hypot(
+          event.clientX - downClientX,
+          event.clientY - downClientY,
+        ) > 6
+      ) {
+        return; // was an orbit drag, not a click
+      }
+
       const container = containerRef.current;
       if (!container) return;
 
@@ -266,31 +286,34 @@ const InteractiveMeshCanvas = ({
 
       raycaster.setFromCamera(pointer, camera);
       const intersects = raycaster.intersectObjects(objects, false);
+      if (intersects.length === 0) return;
 
-      if (intersects.length > 0) {
-        const intersect = intersects[0];
+      const intersect = intersects[0];
 
+      if (isShiftDownRef.current) {
         // Delete cube
-        if (isShiftDownRef.current) {
-          if (intersect.object !== plane) {
-            scene.remove(intersect.object);
-            objects.splice(objects.indexOf(intersect.object), 1);
-          }
-        } else {
-          // Create cube
-          const voxel = new THREE.Mesh(cubeGeo, cubeMaterial);
-          voxel.position.copy(intersect.point).add(intersect.face!.normal);
-          voxel.position
-            .divideScalar(cubeSize)
-            .floor()
-            .multiplyScalar(cubeSize)
-            .addScalar(cubeSize / 2);
-          scene.add(voxel);
-          objects.push(voxel);
+        if (intersect.object !== plane) {
+          scene.remove(intersect.object);
+          objects.splice(objects.indexOf(intersect.object), 1);
         }
+      } else {
+        // Create cube
+        const voxelPos = intersect.point
+          .clone()
+          .add(intersect.face!.normal);
+        voxelPos
+          .divideScalar(cubeSize)
+          .floor()
+          .multiplyScalar(cubeSize)
+          .addScalar(cubeSize / 2);
 
-        render();
+        const voxel = new THREE.Mesh(cubeGeo, cubeMaterial);
+        voxel.position.copy(voxelPos);
+        scene.add(voxel);
+        objects.push(voxel);
       }
+
+      render();
     };
 
     const onKeyDown = (event: KeyboardEvent) => {
@@ -321,6 +344,7 @@ const InteractiveMeshCanvas = ({
     // Add event listeners
     renderer.domElement.addEventListener("pointermove", onPointerMove);
     renderer.domElement.addEventListener("pointerdown", onPointerDown);
+    renderer.domElement.addEventListener("pointerup", onPointerUp);
     document.addEventListener("keydown", onKeyDown);
     document.addEventListener("keyup", onKeyUp);
     window.addEventListener("resize", onWindowResize);
@@ -346,6 +370,7 @@ const InteractiveMeshCanvas = ({
     return () => {
       renderer.domElement.removeEventListener("pointermove", onPointerMove);
       renderer.domElement.removeEventListener("pointerdown", onPointerDown);
+      renderer.domElement.removeEventListener("pointerup", onPointerUp);
       document.removeEventListener("keydown", onKeyDown);
       document.removeEventListener("keyup", onKeyUp);
       window.removeEventListener("resize", onWindowResize);
@@ -355,6 +380,7 @@ const InteractiveMeshCanvas = ({
 
       if (animationIdRef.current) {
         cancelAnimationFrame(animationIdRef.current);
+        animationIdRef.current = null;
       }
 
       // Remove the renderer element from DOM
@@ -383,10 +409,84 @@ const InteractiveMeshCanvas = ({
   );
 };
 
+// Shared "front page" stack — identical on mobile layout and desktop reveal overlay
+const ProfileStack = ({ large = false }: { large?: boolean }) => (
+  <>
+    <span className="font-mono text-sm text-[var(--p-text-secondary)] mb-1">
+      Hello, I&apos;m
+    </span>
+    <h1
+      className={`font-mono ${
+        large ? "text-5xl" : "text-4xl"
+      } font-bold text-[var(--p-text-primary)] leading-tight mb-5`}
+    >
+      Ahmad Ali <span className="text-red-600">Javed</span>
+    </h1>
+
+    {/* Profile photo — rounded square */}
+    <div
+      className={`mb-5 ${
+        large ? "h-56 w-48" : "h-44 w-40"
+      } rounded-2xl overflow-hidden border border-[var(--p-card-border)] shadow-[0_0_20px_rgba(220,38,38,0.15)]`}
+    >
+      <img
+        src="/Ahmad_ali_profile.png"
+        alt="Ahmad Ali Javed"
+        className="h-full w-full object-cover object-top"
+      />
+    </div>
+
+    {/* Red divider */}
+    <div className="w-14 h-px bg-red-700 mb-3" />
+
+    {/* I'm a [role] */}
+    <p className="font-mono text-base text-[var(--p-text-secondary)] mb-1">
+      I&apos;m a
+    </p>
+    <div
+      className={`font-mono ${
+        large ? "text-2xl" : "text-xl"
+      } font-bold text-red-600 mb-5`}
+    >
+      <TextLoop>
+        <span>AI/ML Engineer</span>
+        <span>GenAI Developer</span>
+        <span>Backend Engineer</span>
+      </TextLoop>
+    </div>
+
+    {/* Bio */}
+    <p
+      className={`${
+        large ? "text-base max-w-sm" : "text-sm max-w-xs"
+      } text-[var(--p-text-secondary)] leading-snug mb-8 px-2`}
+    >
+      AI/ML Engineer and Data Science student at NUST SEECS focused on building
+      reliable AI systems, LLM applications, RAG pipelines, and MCP servers.
+    </p>
+  </>
+);
+
 const Skiper36 = () => {
   const isMobile = useMediaQuery("(max-width: 767px)");
   const { resolvedTheme, setTheme } = useTheme();
   const isDark = (resolvedTheme ?? "dark") !== "light";
+  const [voiceState, toggleVoiceIntro] = useVoiceIntro();
+  const [profileRevealed, setProfileRevealed] = useState(false);
+
+  useEffect(() => {
+    if (!profileRevealed) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setProfileRevealed(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [profileRevealed]);
+
+  // Auto-start voice intro (falls back to first user interaction if blocked)
+  useEffect(() => {
+    primeVoiceIntro();
+  }, []);
 
   // Canvas colors adapt to theme
   const canvasBg = isDark ? "#141414" : "#e3ddd6";
@@ -409,47 +509,24 @@ const Skiper36 = () => {
           {isDark ? <Sun size={18} /> : <Moon size={18} />}
         </button>
 
-        {/* Hello, I'm + Name */}
-        <span className="font-mono text-sm text-[var(--p-text-secondary)] mb-1">
-          Hello, I&apos;m
-        </span>
-        <h1 className="font-mono text-4xl font-bold text-[var(--p-text-primary)] leading-tight mb-5">
-          Ahmad Ali <span className="text-red-600">Javed</span>
-        </h1>
-
-        {/* Profile photo — rounded square */}
-        <div className="mb-5 h-44 w-40 rounded-2xl overflow-hidden border border-[var(--p-card-border)] shadow-[0_0_20px_rgba(220,38,38,0.15)]">
-          <img
-            src="/Ahmad_ali_profile.png"
-            alt="Ahmad Ali Javed"
-            className="h-full w-full object-cover object-top"
-          />
-        </div>
-
-        {/* Red divider */}
-        <div className="w-14 h-px bg-red-700 mb-3" />
-
-        {/* I'm a [role] */}
-        <p className="font-mono text-base text-[var(--p-text-secondary)] mb-1">
-          I&apos;m a
-        </p>
-        <div className="font-mono text-xl font-bold text-red-600 mb-5">
-          <TextLoop>
-            <span>AI/ML Engineer</span>
-            <span>GenAI Developer</span>
-            <span>Backend Engineer</span>
-          </TextLoop>
-        </div>
-
-        {/* Bio */}
-        <p className="text-sm text-[var(--p-text-secondary)] max-w-xs leading-snug mb-8 px-2">
-          AI/ML Engineer and Data Science student at NUST SEECS focused on
-          building reliable AI systems, LLM applications, RAG pipelines, and
-          MCP servers.
-        </p>
+        {/* Hello, I'm + Name + Photo + Role + Bio (shared stack) */}
+        <ProfileStack />
 
         {/* Social icon row */}
         <div className="flex items-center gap-3 mb-6">
+          <button
+            onClick={toggleVoiceIntro}
+            aria-label={voiceState === "playing" ? "Pause voice intro" : "Play voice intro"}
+            className="flex h-10 w-10 items-center justify-center rounded-sm border border-red-600 text-red-600 bg-[var(--p-card-bg)] hover:bg-red-600 hover:text-white transition-colors"
+          >
+            {voiceState === "loading" ? (
+              <Loader2 size={20} className="animate-spin" />
+            ) : voiceState === "playing" ? (
+              <Pause size={20} />
+            ) : (
+              <Volume2 size={20} />
+            )}
+          </button>
           <a
             href="https://github.com/Ahmad3752"
             target="_blank"
@@ -586,6 +663,23 @@ const Skiper36 = () => {
           enableZoom={false}
           enableRotate={true}
         />
+
+        {/* Meet Ahmad — opens the profile reveal */}
+        <motion.button
+          onClick={() => setProfileRevealed(true)}
+          className="absolute right-6 top-1/2 z-10 flex -translate-y-1/2 cursor-pointer items-center gap-3 rounded-sm border border-[var(--p-card-border)] border-l-[3px] border-l-red-600 bg-black/10 px-5 py-3.5 font-mono text-base text-[#FFD700] backdrop-blur-sm shadow-[0_0_24px_rgba(220,38,38,0.2)]"
+          initial={{ opacity: 0, x: 24 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ delay: 0.7, duration: 0.5 }}
+          whileHover={{ scale: 1.1 }}
+          whileTap={{ scale: 0.96 }}
+        >
+          <span className="relative flex h-2 w-2">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-500 opacity-75" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-red-600" />
+          </span>
+          Meet Ahmad
+        </motion.button>
       </div>
 
       <div className="pointer-events-none absolute bottom-0 left-0 h-2/3 w-full" />
@@ -632,6 +726,44 @@ const Skiper36 = () => {
           </svg>
         </motion.div>
       </div>
+
+      {/* Profile reveal overlay (triggered by clicking the special cube) */}
+      <AnimatePresence>
+        {profileRevealed && (
+          <motion.div
+            key="profile-reveal"
+            className="absolute inset-0 z-[200] flex items-center justify-center"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.4 }}
+          >
+            <div
+              className={`absolute inset-0 backdrop-blur-md ${
+                isDark ? "bg-black/60" : "bg-white/70"
+              }`}
+            />
+
+            <button
+              onClick={() => setProfileRevealed(false)}
+              aria-label="Close profile view"
+              className="absolute right-6 top-6 z-20 flex h-9 w-9 items-center justify-center rounded-sm border border-[var(--p-card-border)] bg-[var(--p-card-bg)] text-[var(--p-text-primary)] hover:border-red-600 hover:text-red-600 transition-colors"
+            >
+              <X size={18} />
+            </button>
+
+            <motion.div
+              className="relative flex flex-col items-center text-center"
+              initial={{ scale: 0.92, y: 24, opacity: 0 }}
+              animate={{ scale: 1, y: 0, opacity: 1 }}
+              exit={{ scale: 0.95, y: 12, opacity: 0 }}
+              transition={{ duration: 0.45, ease: "easeOut" }}
+            >
+              <ProfileStack large />
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 };

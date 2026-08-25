@@ -9,12 +9,14 @@ import {
 import {
     FaGithubAlt,
 } from "react-icons/fa";
-import { Loader2, Sun, Moon } from "lucide-react";
+import { Loader2, Pause, Sun, Moon, Volume2 } from "lucide-react";
 import { useMediaQuery } from "@custom-react-hooks/use-media-query";
 import { useTheme } from "next-themes";
+import useVoiceIntro from "@/lib/useVoiceIntro";
 
 export default function FloatingActions() {
     const [downloading, setDownloading] = useState(false);
+    const [voiceState, toggleVoiceIntro] = useVoiceIntro();
     const isMobile = useMediaQuery("(max-width: 639px)");
     const { resolvedTheme, setTheme } = useTheme();
     const isDark = (resolvedTheme ?? "dark") !== "light";
@@ -92,6 +94,21 @@ export default function FloatingActions() {
                         <Loader2 size={22} className="animate-spin" />
                     ) : (
                         <HiOutlineDocumentDownload size={22} />
+                    )
+                }
+            />
+
+            <ExpandButton
+                text={voiceState === "playing" ? "Pause Intro" : "Play Intro"}
+                onClick={toggleVoiceIntro}
+                alwaysExpanded={true}
+                icon={
+                    voiceState === "loading" ? (
+                        <Loader2 size={22} className="animate-spin" />
+                    ) : voiceState === "playing" ? (
+                        <Pause size={22} />
+                    ) : (
+                        <Volume2 size={22} />
                     )
                 }
             />
