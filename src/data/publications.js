@@ -1,10 +1,12 @@
 export const publications = [
     {
         title: "Federated Learning Framework for Facial Emotion Recognition in Children with Autistic Spectrum Disorder",
-        conference: "Accepted for presentation",
+        conference: "Published",
         location: "2026",
         description:
             "Contributed to a federated learning framework for recognizing facial emotions in children with Autism Spectrum Disorder.",
+        link: "https://drive.google.com/file/d/1JYKsqLG8WUMA-BMOnposZ804msbv9y_6/view",
+        linkLabel: "Read the paper (PDF) →",
     },
     {
         title: "Dual-Modality Depression Severity Prediction Using PHQ-9 and Emotion-Aware Text Modeling with Transformers",

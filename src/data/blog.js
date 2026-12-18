@@ -1,6 +1,15 @@
 // Blog posts, newest first. Each post's page lives in src/app/blog/<slug>/page.jsx.
 export const posts = [
     {
+        slug: "federated-emotion-recognition",
+        title: "Training on children’s faces without collecting them",
+        date: "2026-12-18",
+        readTime: "7 min read",
+        summary:
+            "Photos of autistic children’s faces are some of the most sensitive data there is, so clinics can’t pool them. How we trained one emotion-recognition model across three simulated clinics with federated learning, without a single photo leaving its clinic, and reached 84.9% accuracy.",
+        tags: ["Federated learning", "Computer vision", "Privacy", "PyTorch", "Research"],
+    },
+    {
         slug: "aquapense-part-1",
         title: "Teaching a camera to feed fish: AquaPense, part 1",
         date: "2026-12-18",

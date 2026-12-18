@@ -48,7 +48,7 @@ export default function PublicationsCertifications() {
               {pub.description}
             </p>
             <p className="mt-4 font-mono text-xs text-red-600 group-hover:text-red-400 transition-colors">
-              {pub.link ? "View on IEEE Xplore →" : "Publication link coming soon"}
+              {pub.link ? (pub.linkLabel ?? "View on IEEE Xplore →") : "Publication link coming soon"}
             </p>
           </motion.a>
         ))}

@@ -1,10 +1,11 @@
 import Link from "next/link";
+import BlogThemeToggle from "@/components/BlogThemeToggle";
 import { posts, formatDate } from "@/data/blog";
 
 export const metadata = {
     title: "Blog — Ahmad Ali Javed",
     description:
-        "Write-ups on what I build: the decisions, the numbers, and what didn’t work. Starting with AquaPense, my final year project.",
+        "Write-ups on what I build and research: the decisions, the numbers, and what didn’t work.",
 };
 
 export default function BlogIndex() {
@@ -12,14 +13,16 @@ export default function BlogIndex() {
         <main className="blog-wrap blog-wrap--wide">
             <nav className="blog-nav" aria-label="Site">
                 <Link href="/">← Back to portfolio</Link>
-                <span className="name">Ahmad Ali Javed</span>
+                <span className="blog-nav-end">
+                    <span className="name">Ahmad Ali Javed</span>
+                    <BlogThemeToggle />
+                </span>
             </nav>
 
             <p className="blog-eyebrow">Notes and write-ups</p>
             <h1 className="blog-title">Blog</h1>
             <p className="blog-intro">
-                Write-ups on what I build: the decisions, the numbers, and what didn’t work.
-                Starting with AquaPense, my final year project.
+                Write-ups on what I build and research: the decisions, the numbers, and what didn’t work.
             </p>
 
             {posts.map((post) => (

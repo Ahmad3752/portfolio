@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import BlogThemeToggle from "@/components/BlogThemeToggle";
 import { posts, formatDate } from "@/data/blog";
 
 import detections from "../../../../public/blog/aquapense/detections.png";
@@ -41,7 +42,10 @@ export default function AquaPensePart1() {
         <main className="blog-wrap">
             <nav className="blog-nav" aria-label="Blog">
                 <Link href="/blog">← All posts</Link>
-                <Link href="/">Portfolio</Link>
+                <span className="blog-nav-end">
+                    <Link href="/">Portfolio</Link>
+                    <BlogThemeToggle />
+                </span>
             </nav>
 
             <article>
