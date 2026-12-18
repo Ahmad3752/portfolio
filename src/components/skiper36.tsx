@@ -8,7 +8,7 @@ import { TextLoop } from "../../components/motion-primitives/text-loop";
 import FloatingActions from "./FloatingActions";
 import { FaGithubAlt, FaLinkedinIn } from "react-icons/fa";
 import { HiMail, HiOutlineDocumentDownload } from "react-icons/hi";
-import { Loader2, Moon, Pause, Sun, Volume2, X } from "lucide-react";
+import { Loader2, Pause, Volume2, X } from "lucide-react";
 import { useMediaQuery } from "@custom-react-hooks/use-media-query";
 import { useTheme } from "next-themes";
 import useVoiceIntro, { primeVoiceIntro } from "@/lib/useVoiceIntro";
@@ -469,7 +469,7 @@ const ProfileStack = ({ large = false }: { large?: boolean }) => (
 
 const Skiper36 = () => {
   const isMobile = useMediaQuery("(max-width: 767px)");
-  const { resolvedTheme, setTheme } = useTheme();
+  const { resolvedTheme } = useTheme();
   const isDark = (resolvedTheme ?? "dark") !== "light";
   const [voiceState, toggleVoiceIntro] = useVoiceIntro();
   const [profileRevealed, setProfileRevealed] = useState(false);
@@ -500,14 +500,7 @@ const Skiper36 = () => {
         className="relative flex flex-col items-center justify-center min-h-full w-full px-6 py-8 text-center"
         style={{ backgroundColor: "var(--p-bg-primary)" }}
       >
-        {/* Theme toggle — top-right */}
-        <button
-          onClick={() => setTheme(isDark ? "light" : "dark")}
-          className="absolute top-4 right-4 flex h-9 w-9 items-center justify-center rounded-sm border border-[var(--p-card-border)] bg-[var(--p-card-bg)] text-[var(--p-text-primary)]"
-          aria-label="Toggle theme"
-        >
-          {isDark ? <Sun size={18} /> : <Moon size={18} />}
-        </button>
+        {/* Theme toggle lives in the top Navbar on phones */}
 
         {/* Hello, I'm + Name + Photo + Role + Bio (shared stack) */}
         <ProfileStack />

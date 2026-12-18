@@ -147,7 +147,7 @@ export default function PublicationsCertifications() {
           <p className="font-mono text-sm font-bold text-[var(--p-text-primary)]">Ahmad Ali Javed</p>
           <p className="font-mono text-xs text-[var(--p-text-secondary)]">Software &amp; Product Engineer · Islamabad, Pakistan</p>
         </div>
-        <div className="flex gap-6 font-mono text-xs text-[var(--p-text-secondary)]">
+        <div className="flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs text-[var(--p-text-secondary)]">
           <a
             href="mailto:ajaved.bsds23seecs@seecs.edu.pk"
             className="hover:text-red-400 transition-colors"

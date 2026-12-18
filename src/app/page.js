@@ -9,6 +9,7 @@ import Experience from "@/components/Experience";
 import Skills from "@/components/Skills";
 import PublicationsCertifications from "@/components/PublicationsCertifications";
 import { PreLoader_006 } from "@/components/skiper15";
+import Navbar from "@/components/Navbar";
 
 export default function Home() {
   const [showPreloader, setShowPreloader] = useState(true);
@@ -37,12 +38,14 @@ export default function Home() {
         )}
       </AnimatePresence>
 
+      <Navbar />
+
       <div className="w-full">
-        <HeroPage />
-        <Projects />
-        <Experience />
-        <Skills />
-        <PublicationsCertifications />
+        <div id="home"><HeroPage /></div>
+        <div id="projects" className="scroll-mt-16"><Projects /></div>
+        <div id="experience" className="scroll-mt-16"><Experience /></div>
+        <div id="skills" className="scroll-mt-16"><Skills /></div>
+        <div id="publications" className="scroll-mt-16"><PublicationsCertifications /></div>
       </div>
     </main>
   );
