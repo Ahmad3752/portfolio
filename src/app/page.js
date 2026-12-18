@@ -11,10 +11,28 @@ import PublicationsCertifications from "@/components/PublicationsCertifications"
 import { PreLoader_006 } from "@/components/skiper15";
 import Navbar from "@/components/Navbar";
 
+// The loading screen plays once per visit (browser tab). Coming back from the
+// blog in the same tab skips it: `introShown` covers in-app navigation, and the
+// sessionStorage key covers a full page load (layout.js hides it before paint).
+const INTRO_KEY = "pf-intro-seen";
+let introShown = false;
+
 export default function Home() {
-  const [showPreloader, setShowPreloader] = useState(true);
+  const [showPreloader, setShowPreloader] = useState(() => !introShown);
 
   useEffect(() => {
+    let seen = introShown;
+    try {
+      seen = seen || sessionStorage.getItem(INTRO_KEY) === "1";
+      sessionStorage.setItem(INTRO_KEY, "1");
+    } catch {}
+    introShown = true;
+
+    if (seen) {
+      setShowPreloader(false);
+      return;
+    }
+
     const timer = setTimeout(() => {
       setShowPreloader(false);
     }, 3000);
@@ -31,7 +49,7 @@ export default function Home() {
             initial={{ y: 0 }}
             exit={{ y: "-100%" }}
             transition={{ duration: 1, ease: [0.785, 0.135, 0.15, 0.86] }}
-            className="fixed inset-0 z-[999]"
+            className="preloader-wrap fixed inset-0 z-[999]"
           >
             <PreLoader_006 />
           </motion.div>

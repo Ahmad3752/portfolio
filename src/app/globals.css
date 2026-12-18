@@ -160,3 +160,8 @@
 .stroke-text {
   -webkit-text-stroke: 1px var(--p-stroke-color);
 }
+
+/* Loading screen already played in this tab: hide it before React loads. */
+.intro-seen .preloader-wrap {
+  display: none;
+}
