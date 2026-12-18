@@ -9,7 +9,7 @@ import {
 import {
     FaGithubAlt,
 } from "react-icons/fa";
-import { Loader2, Pause, Sun, Moon, Volume2 } from "lucide-react";
+import { Loader2, Pause, Sun, Moon, Volume2, BookOpen } from "lucide-react";
 import { useMediaQuery } from "@custom-react-hooks/use-media-query";
 import { useTheme } from "next-themes";
 import useVoiceIntro from "@/lib/useVoiceIntro";
@@ -41,7 +41,7 @@ export default function FloatingActions() {
         setTheme(isDark ? "light" : "dark");
     };
 
-    const ExpandButton = ({ icon, text, onClick, href, alwaysExpanded = false }) => {
+    const ExpandButton = ({ icon, text, onClick, href, internal = false, alwaysExpanded = false }) => {
         // On mobile: all buttons are icon-only (40px). On desktop: alwaysExpanded buttons stay open.
         const shouldExpand = !isMobile && alwaysExpanded;
 
@@ -57,8 +57,8 @@ export default function FloatingActions() {
                 transition={{ type: "spring", stiffness: 320, damping: 26 }}
                 onClick={onClick}
                 href={href}
-                target={href ? "_blank" : undefined}
-                rel={href ? "noopener noreferrer" : undefined}
+                target={href && !internal ? "_blank" : undefined}
+                rel={href && !internal ? "noopener noreferrer" : undefined}
                 className="flex items-center overflow-hidden cursor-pointer h-10 bg-black/10 dark:bg-black/10 text-[var(--p-text-primary)] rounded-sm border border-[var(--p-card-border)] shadow-[0_4px_10px_var(--p-shadow-color)] hover:scale-[1.03] transition-transform"
             >
                 {/* Icon */}
@@ -117,6 +117,13 @@ export default function FloatingActions() {
                 text="GitHub"
                 href="https://github.com/Ahmad3752"
                 icon={<FaGithubAlt size={22} />}
+            />
+
+            <ExpandButton
+                text="Blog"
+                href="/blog"
+                internal={true}
+                icon={<BookOpen size={20} />}
             />
 
             <ExpandButton

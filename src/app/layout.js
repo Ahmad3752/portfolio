@@ -14,6 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
+  metadataBase: new URL("https://ahmadjaved.vercel.app"),
   title: "Ahmad Ali Javed — Software & Product Engineer",
   description:
     "Software & product engineer and Data Science student at NUST SEECS. Works on Imagine Computer at ImagineArt, building AquaPense, a computer-vision fish feeder, and built DevLens (300+ users).",

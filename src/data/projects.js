@@ -15,6 +15,7 @@ export const projects = {
                 "React",
                 "ESP32",
             ],
+            blog: "/blog/aquapense-part-1",
         },
 
         {

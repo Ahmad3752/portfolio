@@ -153,6 +153,14 @@ const Skiper35 = () => {
 
                     {/* Links */}
                     <div className="mt-4 flex flex-wrap gap-2">
+                      {project.blog && (
+                        <a
+                          href={project.blog}
+                          className="inline-flex items-center gap-1.5 rounded-sm border border-red-700/60 bg-red-700/10 px-3 py-1.5 text-xs font-mono text-red-500 dark:text-red-400 hover:bg-red-700/20 transition-colors"
+                        >
+                          Read the write-up →
+                        </a>
+                      )}
                       {project.live && (
                         <a
                           href={project.live}

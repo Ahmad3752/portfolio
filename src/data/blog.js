@@ -1,0 +1,21 @@
+// Blog posts, newest first. Each post's page lives in src/app/blog/<slug>/page.jsx.
+export const posts = [
+    {
+        slug: "aquapense-part-1",
+        title: "Teaching a camera to feed fish: AquaPense, part 1",
+        date: "2026-12-18",
+        readTime: "12 min read",
+        summary:
+            "Feed is up to 40% of what a fish farm spends, and most feeders drop it on a timer without looking. How we built one that watches the fish and tests the water first, with a YOLO11n detector that scores 94.5% mAP50 on footage it never saw.",
+        tags: ["Computer vision", "YOLO11n", "ESP32", "Final year project"],
+    },
+];
+
+export function formatDate(iso) {
+    return new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+        timeZone: "UTC",
+    });
+}

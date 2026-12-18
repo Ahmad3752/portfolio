@@ -1,0 +1,42 @@
+import Link from "next/link";
+import { posts, formatDate } from "@/data/blog";
+
+export const metadata = {
+    title: "Blog — Ahmad Ali Javed",
+    description:
+        "Write-ups on what I build: the decisions, the numbers, and what didn’t work. Starting with AquaPense, my final year project.",
+};
+
+export default function BlogIndex() {
+    return (
+        <main className="blog-wrap blog-wrap--wide">
+            <nav className="blog-nav" aria-label="Site">
+                <Link href="/">← Back to portfolio</Link>
+                <span className="name">Ahmad Ali Javed</span>
+            </nav>
+
+            <p className="blog-eyebrow">Notes and write-ups</p>
+            <h1 className="blog-title">Blog</h1>
+            <p className="blog-intro">
+                Write-ups on what I build: the decisions, the numbers, and what didn’t work.
+                Starting with AquaPense, my final year project.
+            </p>
+
+            {posts.map((post) => (
+                <Link key={post.slug} href={`/blog/${post.slug}`} className="blog-card">
+                    <p className="blog-meta">
+                        <time dateTime={post.date}>{formatDate(post.date)}</time> · {post.readTime}
+                    </p>
+                    <h2>{post.title}</h2>
+                    <p className="sum">{post.summary}</p>
+                    <ul className="blog-tags" aria-label="Tags">
+                        {post.tags.map((tag) => (
+                            <li key={tag}>{tag}</li>
+                        ))}
+                    </ul>
+                    <span className="go">Read the post →</span>
+                </Link>
+            ))}
+        </main>
+    );
+}
