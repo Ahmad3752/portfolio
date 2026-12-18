@@ -4,8 +4,7 @@ import { posts, formatDate } from "@/data/blog";
 
 export const metadata = {
     title: "Blog — Ahmad Ali Javed",
-    description:
-        "Write-ups on what I build and research: the decisions, the numbers, and what didn’t work.",
+    description: "Write-ups on what I build and research: the decisions, the numbers, and what didn’t work.",
 };
 
 export default function BlogIndex() {
@@ -20,26 +19,38 @@ export default function BlogIndex() {
             </nav>
 
             <p className="blog-eyebrow">Notes and write-ups</p>
-            <h1 className="blog-title">Blog</h1>
+            <h1 className="blog-title">
+                <span className="brace" aria-hidden="true">
+                    {"{"}
+                </span>
+                <span>Blog</span>
+                <span className="brace" aria-hidden="true">
+                    {"}"}
+                </span>
+            </h1>
             <p className="blog-intro">
                 Write-ups on what I build and research: the decisions, the numbers, and what didn’t work.
             </p>
 
-            {posts.map((post) => (
-                <Link key={post.slug} href={`/blog/${post.slug}`} className="blog-card">
-                    <p className="blog-meta">
-                        <time dateTime={post.date}>{formatDate(post.date)}</time> · {post.readTime}
-                    </p>
-                    <h2>{post.title}</h2>
-                    <p className="sum">{post.summary}</p>
-                    <ul className="blog-tags" aria-label="Tags">
-                        {post.tags.map((tag) => (
-                            <li key={tag}>{tag}</li>
-                        ))}
-                    </ul>
-                    <span className="go">Read the post →</span>
-                </Link>
-            ))}
+            <ul className="blog-list" aria-label="Posts">
+                {posts.map((post) => (
+                    <li key={post.slug}>
+                        <Link href={`/blog/${post.slug}`} className="blog-card">
+                            <p className="blog-meta">
+                                <time dateTime={post.date}>{formatDate(post.date)}</time> · {post.readTime}
+                            </p>
+                            <h2>{post.title}</h2>
+                            <p className="sum">{post.summary}</p>
+                            <ul className="blog-tags" aria-label="Tags">
+                                {post.tags.map((tag) => (
+                                    <li key={tag}>{tag}</li>
+                                ))}
+                            </ul>
+                            <span className="go">Read the post →</span>
+                        </Link>
+                    </li>
+                ))}
+            </ul>
         </main>
     );
 }

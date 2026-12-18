@@ -57,6 +57,9 @@
 /* ── Index ── */
 .blog-eyebrow { margin: 0 0 12px; font: 500 12px/1 var(--font-geist-mono), monospace; letter-spacing: 0.3em; text-transform: uppercase; color: var(--b-accent); }
 .blog-title { margin: 0 0 24px; font: 800 64px/1 var(--font-geist-mono), monospace; letter-spacing: -0.02em; text-transform: uppercase; }
+.blog-title { display: flex; align-items: center; gap: 0.3em; }
+.blog-title .brace { font-weight: 500; color: var(--b-accent); }
+.blog-list { display: flex; flex-direction: column; gap: 24px; margin: 0; padding: 0; list-style: none; }
 .blog-intro { margin: 0 0 56px; max-width: 36em; font-size: 18px; color: var(--p-text-secondary); }
 .blog-card { display: block; padding: 32px; border: 1px solid var(--p-card-border); background: var(--p-card-bg); border-radius: 2px; text-decoration: none; color: var(--p-text-primary) !important; transition: border-color 0.2s; }
 .blog-card:hover { border-color: #dc2626; }
