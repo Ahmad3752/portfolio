@@ -1,5 +1,33 @@
 export const experience = [
   {
+    title: "Product Engineering Intern",
+    subTitle: "AI App Builder / Product Testing / UX",
+    company: "ImagineArt (Vyro AI)",
+    link: "https://www.imagine.art/",
+    location: "Islamabad, Pakistan",
+    timeline: "November 2026 – Present",
+    summary:
+      "Work on Imagine Computer, ImagineArt's agentic builder that turns prompts into full web apps. ImagineArt is an AI creative suite for images, video and audio with 3.5M+ monthly active users.",
+    highlights: [
+      "Work on Imagine Computer, an agentic builder that turns prompts into full web apps.",
+      "Built full products on it (dashboards, landing pages, internal tools) to test it the way paying users do, and turned failures into prioritized roadmap issues.",
+      "Found weak spots in generation (broken builds, regressions after edits, weak output) and drove fixes and UX improvements with engineers.",
+    ],
+    responsibilities: [
+      "Building real products on Imagine Computer to find where generation breaks.",
+      "Turning failures into prioritized roadmap issues.",
+      "Working with engineers on fixes and UX improvements.",
+    ],
+    techStack: [
+      "Agentic AI",
+      "AI App Builders",
+      "Product Testing",
+      "UX",
+      "Roadmapping",
+    ],
+  },
+
+  {
     title: "DevOps Intern",
     subTitle: "Docker / Kubernetes / Terraform / Azure DevOps / AWS",
     company: "Systems Limited",
@@ -33,7 +61,7 @@ export const experience = [
   },
 
   {
-    title: "Gen AI Engineer Intern",
+    title: "Generative AI Engineering Intern",
     subTitle: "Python / RAG / LLMs / LangChain / HuggingFace",
     company: "Systems Limited",
     link: "https://www.systemsltd.com/",

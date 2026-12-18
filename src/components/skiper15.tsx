@@ -170,8 +170,8 @@ export const PreLoader_006 = () => {
             className="absolute bottom-[10%] left-[10%] rotate-12 cursor-grab overflow-hidden bg-white active:cursor-grabbing"
           >
             <div className="font-geist-mono max-w-[10rem] p-4 text-xl font-medium uppercase leading-[1] tracking-tight text-[#121212]/60">
-              AI / ML / <br /> GENAI <br /> <br />{" "}
-              FASTAPI / LLM / <br /> RAG / CLOUD
+              PRODUCT / <br /> AI / VISION <br /> <br />{" "}
+              REACT / PYTHON / <br /> AWS / CLOUD
             </div>
           </motion.div>
         )}

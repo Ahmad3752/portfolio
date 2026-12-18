@@ -1,18 +1,25 @@
 export const publications = [
     {
-        title: "Machine Learning Classifier for Early Detection of Autism Spectrum Disorder",
-        conference: "IEEE FMLDS 2025",
-        location: "Los Angeles",
+        title: "Federated Learning Framework for Facial Emotion Recognition in Children with Autistic Spectrum Disorder",
+        conference: "Accepted for presentation",
+        location: "2026",
         description:
-            "Contributed to an ML classifier for early detection of Autism Spectrum Disorder in children from behavioural data.",
-        link: "https://ieeexplore.ieee.org/document/11446851",
+            "Contributed to a federated learning framework for recognizing facial emotions in children with Autism Spectrum Disorder.",
     },
     {
-        title: "Transformer-Based Depression Severity Prediction with PHQ-9 Scoring",
+        title: "Dual-Modality Depression Severity Prediction Using PHQ-9 and Emotion-Aware Text Modeling with Transformers",
         conference: "IEEE ICoDT2 2025",
         location: "Islamabad",
         description:
             "Contributed to a framework combining PHQ-9 scoring with transformer-based, emotion-aware text modeling for depression severity prediction.",
         link: "https://ieeexplore.ieee.org/document/11360715",
+    },
+    {
+        title: "Machine Learning-Based Early Detection of Autism Spectrum Disorder in Children: A Predictive Analytical Approach",
+        conference: "IEEE FMLDS 2025",
+        location: "Los Angeles",
+        description:
+            "Contributed to an ML classifier for early detection of Autism Spectrum Disorder in children from behavioural data.",
+        link: "https://ieeexplore.ieee.org/document/11446851",
     },
 ];

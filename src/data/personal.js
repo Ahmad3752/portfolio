@@ -1,6 +1,6 @@
 export const personal = {
     name: "Ahmad Ali Javed",
-    role: "AI/ML Engineer",
+    role: "Software & Product Engineer",
     location: "Islamabad, Pakistan",
     contact: {
         phone: "+92-312-0951446",

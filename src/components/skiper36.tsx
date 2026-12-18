@@ -449,9 +449,9 @@ const ProfileStack = ({ large = false }: { large?: boolean }) => (
       } font-bold text-red-600 mb-5`}
     >
       <TextLoop>
-        <span>AI/ML Engineer</span>
-        <span>GenAI Developer</span>
-        <span>Backend Engineer</span>
+        <span>Product Engineer</span>
+        <span>Software Engineer</span>
+        <span>ML Engineer</span>
       </TextLoop>
     </div>
 
@@ -461,8 +461,8 @@ const ProfileStack = ({ large = false }: { large?: boolean }) => (
         large ? "text-base max-w-sm" : "text-sm max-w-xs"
       } text-[var(--p-text-secondary)] leading-snug mb-8 px-2`}
     >
-      AI/ML Engineer and Data Science student at NUST SEECS focused on building
-      reliable AI systems, LLM applications, RAG pipelines, and MCP servers.
+      Software &amp; product engineer and Data Science student at NUST SEECS,
+      building AI products, computer vision systems and cloud deployments.
     </p>
   </>
 );
@@ -637,9 +637,9 @@ const Skiper36 = () => {
       >
         I&apos;m a <span className="mx-2 text-red-600 font-bold">|</span>
         <TextLoop className="font-mono text-xl sm:text-2xl md:text-4xl">
-          <span>AI/ML Engineer</span>
-          <span>GenAI Developer</span>
-          <span>Backend Engineer</span>
+          <span>Product Engineer</span>
+          <span>Software Engineer</span>
+          <span>ML Engineer</span>
         </TextLoop>
       </div>
 
@@ -690,14 +690,14 @@ const Skiper36 = () => {
           <FloatingActions />
         </div>
         <p className="max-w-3xl text-center text-sm md:text-xl leading-snug bg-black/10 px-4 md:px-0 text-[#a4a4a4]">
-          AI/ML Engineer and Data Science student at NUST SEECS focused on
-          building reliable AI systems, LLM applications, RAG pipelines, and MCP
-          servers.
+          Software &amp; product engineer and Data Science student at NUST SEECS.
+          I work on Imagine Computer, ImagineArt&apos;s AI app builder, and I&apos;m
+          building AquaPense, a computer-vision fish feeder, as my final year project.
         </p>
         <p className="max-w-2xl text-center text-xs md:text-sm leading-relaxed px-4 md:px-0 text-[#a4a4a4]">
-          I work across the AI and engineering stack — from model orchestration
-          and evaluation to APIs, databases, containers, cloud deployment, and
-          CI/CD.
+          I work across the stack: React and TypeScript front ends, Python and
+          FastAPI back ends, computer vision models, and AWS deployments with
+          Docker, Kubernetes and CI/CD.
         </p>
 
         {/* Scroll indicator */}

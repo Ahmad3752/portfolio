@@ -7,7 +7,7 @@ import { skills } from "@/data/skills";
 const groups = [
   {
     key: "aiml",
-    label: "AI / ML / GenAI",
+    label: "AI / ML / Vision",
     accent: true,
   },
   {

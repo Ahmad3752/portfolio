@@ -14,9 +14,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "Ahmad Ali Javed — AI/ML Engineer",
+  title: "Ahmad Ali Javed — Software & Product Engineer",
   description:
-    "AI/ML Engineer and Data Science student at NUST SEECS. Building LLM-powered systems, RAG pipelines, FastAPI backends, and cloud-native deployments.",
+    "Software & product engineer and Data Science student at NUST SEECS. Works on Imagine Computer at ImagineArt, building AquaPense, a computer-vision fish feeder, and built DevLens (300+ users).",
 };
 
 export default function RootLayout({ children }) {

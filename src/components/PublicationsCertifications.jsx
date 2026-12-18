@@ -30,8 +30,8 @@ export default function PublicationsCertifications() {
           <motion.a
             key={i}
             href={pub.link}
-            target="_blank"
-            rel="noopener noreferrer"
+            target={pub.link ? "_blank" : undefined}
+            rel={pub.link ? "noopener noreferrer" : undefined}
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -48,7 +48,7 @@ export default function PublicationsCertifications() {
               {pub.description}
             </p>
             <p className="mt-4 font-mono text-xs text-red-600 group-hover:text-red-400 transition-colors">
-              View on IEEE Xplore →
+              {pub.link ? "View on IEEE Xplore →" : "Publication link coming soon"}
             </p>
           </motion.a>
         ))}
@@ -75,8 +75,8 @@ export default function PublicationsCertifications() {
           <motion.a
             key={i}
             href={cert.link}
-            target="_blank"
-            rel="noopener noreferrer"
+            target={cert.link ? "_blank" : undefined}
+            rel={cert.link ? "noopener noreferrer" : undefined}
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -89,9 +89,11 @@ export default function PublicationsCertifications() {
             <p className="font-mono text-xs text-[var(--p-text-secondary)] mb-4">
               {cert.issuer}
             </p>
-            <p className="font-mono text-xs text-red-600 group-hover:text-red-400 transition-colors">
-              Verify credential →
-            </p>
+            {cert.link && (
+              <p className="font-mono text-xs text-red-600 group-hover:text-red-400 transition-colors">
+                Verify credential →
+              </p>
+            )}
           </motion.a>
         ))}
       </div>
@@ -120,7 +122,7 @@ export default function PublicationsCertifications() {
         className="max-w-xl rounded-sm border border-[var(--p-card-border)] bg-[var(--p-card-bg)] p-6"
       >
         <p className="font-mono text-xs uppercase tracking-widest text-red-500 mb-2">
-          September 2023 – Present
+          September 2023 – Expected 2027
         </p>
         <h3 className="font-mono text-base font-bold text-[var(--p-text-primary)] mb-1">
           B.S. in Data Science
@@ -143,7 +145,7 @@ export default function PublicationsCertifications() {
       >
         <div>
           <p className="font-mono text-sm font-bold text-[var(--p-text-primary)]">Ahmad Ali Javed</p>
-          <p className="font-mono text-xs text-[var(--p-text-secondary)]">AI/ML Engineer · Islamabad, Pakistan</p>
+          <p className="font-mono text-xs text-[var(--p-text-secondary)]">Software &amp; Product Engineer · Islamabad, Pakistan</p>
         </div>
         <div className="flex gap-6 font-mono text-xs text-[var(--p-text-secondary)]">
           <a
