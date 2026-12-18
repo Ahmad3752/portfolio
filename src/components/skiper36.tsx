@@ -11,7 +11,7 @@ import { HiMail, HiOutlineDocumentDownload } from "react-icons/hi";
 import { Loader2, Pause, Volume2, X } from "lucide-react";
 import { useMediaQuery } from "@custom-react-hooks/use-media-query";
 import { useTheme } from "next-themes";
-import useVoiceIntro, { primeVoiceIntro } from "@/lib/useVoiceIntro";
+import useVoiceIntro from "@/lib/useVoiceIntro";
 
 interface InteractiveMeshCanvasProps {
 
@@ -482,11 +482,6 @@ const Skiper36 = () => {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [profileRevealed]);
-
-  // Auto-start voice intro (falls back to first user interaction if blocked)
-  useEffect(() => {
-    primeVoiceIntro();
-  }, []);
 
   // Canvas colors adapt to theme
   const canvasBg = isDark ? "#141414" : "#e3ddd6";

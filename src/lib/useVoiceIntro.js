@@ -54,41 +54,7 @@ function subscribe(listener) {
     return () => listeners.delete(listener);
 }
 
-// Autoplay: browsers block unmuted audio until first user interaction.
-// Try immediately; if blocked, start on the visitor's first interaction anywhere.
-let interactionStartBound = false;
-
-function attemptPlay() {
-    const current = getAudio();
-    if (!current || state !== "idle") return false;
-    setState("loading");
-    current.play().catch(() => {
-        if (state === "loading") setState("idle");
-        bindInteractionStart();
-    });
-    return true;
-}
-
-function bindInteractionStart() {
-    if (interactionStartBound) return;
-    interactionStartBound = true;
-
-    const start = () => {
-        window.removeEventListener("pointerdown", start);
-        window.removeEventListener("keydown", start);
-        window.removeEventListener("touchstart", start);
-        attemptPlay();
-    };
-    window.addEventListener("pointerdown", start, { once: false });
-    window.addEventListener("keydown", start, { once: false });
-    window.addEventListener("touchstart", start, { once: false });
-}
-
-export function primeVoiceIntro() {
-    if (typeof window === "undefined") return;
-    attemptPlay();
-}
-
+// The intro never starts on its own: it plays only when the visitor presses Play Intro.
 const getSnapshot = () => state;
 const getServerSnapshot = () => "idle";
 
