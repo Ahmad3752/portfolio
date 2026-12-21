@@ -21,21 +21,22 @@ const InteractiveMeshCanvas = dynamic(() => import("./InteractiveMeshCanvas"), {
 
 
 // Shared "front page" stack — identical on mobile layout and desktop reveal overlay.
-// The name is the H1 on mobile; on desktop (large) the name card is the H1, so here it is a <p>.
+// The page's <h1> is the desktop name card, which is in the HTML on every screen size. On phones
+// that card is hidden, so here the name is marked as the level-1 heading for screen readers.
 const ProfileStack = ({ large = false }: { large?: boolean }) => {
-  const NameTag = large ? "p" : "h1";
   return (
   <>
     <span className="font-mono text-sm text-[var(--p-text-secondary)] mb-1">
       Hello, I&apos;m
     </span>
-    <NameTag
+    <p
+      {...(large ? {} : { role: "heading", "aria-level": 1 })}
       className={`font-mono ${
         large ? "text-5xl" : "text-4xl"
       } font-bold text-[var(--p-text-primary)] leading-tight mb-5`}
     >
       Ahmad Ali <span className="text-red-600">Javed</span>
-    </NameTag>
+    </p>
 
     {/* Profile photo — rounded square */}
     <div
@@ -46,6 +47,8 @@ const ProfileStack = ({ large = false }: { large?: boolean }) => {
       <img
         src="/Ahmad_ali_profile.png"
         alt="Ahmad Ali Javed"
+        loading="lazy"
+        decoding="async"
         className="h-full w-full object-cover object-top"
       />
     </div>
@@ -83,7 +86,10 @@ const ProfileStack = ({ large = false }: { large?: boolean }) => {
 };
 
 const Skiper36 = () => {
-  const isMobile = useMediaQuery("(max-width: 767px)");
+  // Only used to decide whether to load the 3D canvas (desktop only). The layout itself is
+  // chosen by CSS (md:hidden / hidden md:flex), so phones get the phone layout in the first
+  // paint instead of the desktop one followed by a swap once JavaScript runs.
+  const isDesktop = useMediaQuery("(min-width: 768px)");
   const { resolvedTheme } = useTheme();
   const isDark = (resolvedTheme ?? "dark") !== "light";
   const [voiceState, toggleVoiceIntro] = useVoiceIntro();
@@ -103,11 +109,11 @@ const Skiper36 = () => {
   const canvasCubeColor = isDark ? "#666666" : "#9c9490";
   const canvasRollOver = isDark ? "#000000" : "#5c5650";
 
-  // ── Mobile: compact centered layout ──────────────────────────────────────
-  if (isMobile) {
-    return (
+  return (
+    <>
+      {/* ── Mobile: compact centered layout ───────────────────────────────── */}
       <div
-        className="relative flex flex-col items-center justify-center min-h-full w-full px-6 py-8 text-center"
+        className="relative flex md:hidden flex-col items-center justify-center min-h-full w-full px-6 py-8 text-center"
         style={{ backgroundColor: "var(--p-bg-primary)" }}
       >
         {/* Theme toggle lives in the top Navbar on phones */}
@@ -201,13 +207,10 @@ const Skiper36 = () => {
           </svg>
         </motion.div>
       </div>
-    );
-  }
 
-  // ── Desktop: original layout (unchanged) ─────────────────────────────────
-  return (
+      {/* ── Desktop: original layout ─────────────────────────────────────── */}
     <div
-      className="relative flex h-full w-full flex-col justify-end overflow-hidden text-[var(--p-text-primary)]"
+      className="relative hidden md:flex h-full w-full flex-col justify-end overflow-hidden text-[var(--p-text-primary)]"
       style={{ backgroundColor: "var(--p-bg-wrapper)" }}
     >
       {/* Name card */}
@@ -262,7 +265,7 @@ const Skiper36 = () => {
         className="absolute top-0 h-full w-full"
         style={{ backgroundColor: canvasBg }}
       >
-        <InteractiveMeshCanvas
+        {isDesktop && <InteractiveMeshCanvas
           backgroundColor={canvasBg}
           textColor="#ffffff/50"
           cubeColor={canvasCubeColor}
@@ -273,7 +276,7 @@ const Skiper36 = () => {
           enablePan={true}
           enableZoom={false}
           enableRotate={true}
-        />
+        />}
 
         {/* Meet Ahmad — opens the profile reveal */}
         <motion.button
@@ -376,6 +379,7 @@ const Skiper36 = () => {
         )}
       </AnimatePresence>
     </div>
+    </>
   );
 };
 
