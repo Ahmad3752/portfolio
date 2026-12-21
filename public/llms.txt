@@ -4,6 +4,7 @@
 
 ## About
 - [Portfolio home](https://ahmadjaved.vercel.app/): experience, projects, skills, publications and contact
+- [Hire me](https://ahmadjaved.vercel.app/hire): computer vision systems, private AI assistants (data stays on your servers), AI products, full-stack apps, cloud deployment and product engineering; working prototypes in about 3-4 weeks; based in Islamabad, Pakistan, remote worldwide; also open to AI, computer vision and product engineer roles
 - [CV (PDF)](https://ahmadjaved.vercel.app/ahmad_ali_.pdf)
 
 ## Blog

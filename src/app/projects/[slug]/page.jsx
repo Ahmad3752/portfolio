@@ -138,6 +138,9 @@ export default async function ProjectPage({ params }) {
                             </span>
                         ))}
                     </p>
+                    <p>
+                        Need something like this built? <Link href="/hire">See what I can build for you</Link>.
+                    </p>
                 </footer>
             </article>
         </main>

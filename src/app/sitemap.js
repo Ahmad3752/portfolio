@@ -7,6 +7,7 @@ import { SITE_URL } from "@/lib/seo";
 export default function sitemap() {
     return [
         { url: `${SITE_URL}/`, changeFrequency: "monthly", priority: 1 },
+        { url: `${SITE_URL}/hire`, changeFrequency: "monthly", priority: 0.9 },
         { url: `${SITE_URL}/blog`, lastModified: posts[0]?.date, changeFrequency: "weekly", priority: 0.8 },
         ...posts.map((post) => ({
             url: `${SITE_URL}/blog/${post.slug}`,

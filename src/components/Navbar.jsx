@@ -121,6 +121,14 @@ export default function Navbar() {
                             Blog
                         </Link>
                     </li>
+                    <li>
+                        <Link
+                            href="/hire"
+                            className="px-1 py-2 text-[var(--p-text-secondary)] transition-colors hover:text-[var(--p-text-primary)]"
+                        >
+                            Services
+                        </Link>
+                    </li>
                 </ul>
 
                 {/* Desktop actions */}
@@ -189,6 +197,15 @@ export default function Navbar() {
                                 className="flex min-h-12 items-center border-b border-[var(--p-card-border)] text-[var(--p-text-secondary)]"
                             >
                                 Blog
+                            </Link>
+                        </li>
+                        <li>
+                            <Link
+                                href="/hire"
+                                onClick={() => setOpen(false)}
+                                className="flex min-h-12 items-center border-b border-[var(--p-card-border)] text-[var(--p-text-secondary)]"
+                            >
+                                Services
                             </Link>
                         </li>
                     </ul>

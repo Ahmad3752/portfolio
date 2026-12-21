@@ -109,6 +109,54 @@ export function projectJsonLd(project) {
     };
 }
 
+// The /hire page: the services the person above offers (ProfessionalService with an offer
+// catalog) and the page's questions and answers (FAQPage). Text comes from src/app/hire/page.jsx.
+export function hireJsonLd(services, faqs) {
+    const url = `${SITE_URL}/hire`;
+    return {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "ProfessionalService",
+                "@id": `${url}#service`,
+                name: "Ahmad Ali Javed — computer vision & AI engineering",
+                url,
+                description:
+                    "Computer vision systems, private AI assistants, AI products, full-stack web apps, cloud deployment and product engineering. Working prototypes in about 3–4 weeks.",
+                image: `${SITE_URL}/Ahmad_ali_profile.png`,
+                founder: { "@id": PERSON_ID },
+                address: { "@type": "PostalAddress", addressLocality: "Islamabad", addressCountry: "PK" },
+                areaServed: "Worldwide",
+                availableLanguage: "en",
+                hasOfferCatalog: {
+                    "@type": "OfferCatalog",
+                    name: "Services",
+                    itemListElement: services.map((s) => ({
+                        "@type": "Offer",
+                        itemOffered: {
+                            "@type": "Service",
+                            name: s.name,
+                            description: s.summary,
+                            provider: { "@id": PERSON_ID },
+                        },
+                    })),
+                },
+            },
+            {
+                "@type": "FAQPage",
+                "@id": `${url}#faq`,
+                url,
+                isPartOf: { "@id": WEBSITE_ID },
+                mainEntity: faqs.map((f) => ({
+                    "@type": "Question",
+                    name: f.q,
+                    acceptedAnswer: { "@type": "Answer", text: f.a },
+                })),
+            },
+        ],
+    };
+}
+
 // Renders one JSON-LD block. "<" is escaped so text in the data can never close the script tag.
 export function JsonLd({ data }) {
     return (
