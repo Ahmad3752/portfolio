@@ -9,12 +9,12 @@ import ConversionTracking from "@/components/ConversionTracking";
 
 // Set these in Vercel (Project → Settings → Environment Variables), then redeploy:
 //   GOOGLE_SITE_VERIFICATION  the content="..." code from Search Console's "HTML tag" method
-//   NEXT_PUBLIC_GA_ID         the Google Analytics 4 measurement ID, like G-XXXXXXXXXX
-// Until they are set, nothing extra is added to the page.
+//   NEXT_PUBLIC_GA_ID         overrides the Google Analytics 4 measurement ID below
+// The GA4 ID is public (it shows in every page), so the site's own ID is the default.
 const GOOGLE_SITE_VERIFICATION = process.env.GOOGLE_SITE_VERIFICATION?.trim();
 const GA_ID = /^G-[A-Z0-9]+$/.test(process.env.NEXT_PUBLIC_GA_ID?.trim() ?? "")
   ? process.env.NEXT_PUBLIC_GA_ID.trim()
-  : null;
+  : "G-6THVMCJL64";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
