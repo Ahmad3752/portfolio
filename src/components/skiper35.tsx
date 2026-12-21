@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+
 import { useMediaQuery } from "@/lib/useMediaQuery";
 import { AnimatePresence, motion } from "framer-motion";
 import React, { useState } from "react";
@@ -130,10 +132,13 @@ const Skiper35 = () => {
                     {/* Project image */}
                     {project.image && (
                       <div className="mt-6 mb-2">
-                        <img
+                        <Image
                           src={project.image}
-                          alt={project.title}
-                          className="rounded-sm max-h-40 w-auto object-cover opacity-85 border border-[var(--p-card-border)] shadow-sm dark:shadow-none"
+                          alt={`Screenshot of ${project.title}`}
+                          width={1917}
+                          height={827}
+                          sizes="400px"
+                          className="rounded-sm h-40 w-auto object-cover opacity-85 border border-[var(--p-card-border)] shadow-sm dark:shadow-none"
                         />
                       </div>
                     )}

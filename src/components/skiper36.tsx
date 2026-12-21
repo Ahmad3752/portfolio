@@ -3,6 +3,8 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import dynamic from "next/dynamic";
+import Image from "next/image";
+import profilePhoto from "../../public/Ahmad_ali_profile.png";
 import { TextLoop } from "../../components/motion-primitives/text-loop";
 import FloatingActions from "./FloatingActions";
 import { FaGithubAlt, FaLinkedinIn } from "react-icons/fa";
@@ -44,11 +46,15 @@ const ProfileStack = ({ large = false }: { large?: boolean }) => {
         large ? "h-56 w-48" : "h-44 w-40"
       } rounded-2xl overflow-hidden border border-[var(--p-card-border)] shadow-[0_0_20px_rgba(220,38,38,0.15)]`}
     >
-      <img
-        src="/Ahmad_ali_profile.png"
+      {/* next/image serves a small WebP/AVIF at the displayed size instead of the 197 KB PNG.
+          On phones this photo is the largest thing on screen, so it loads straight away. */}
+      <Image
+        src={profilePhoto}
         alt="Ahmad Ali Javed"
-        loading="lazy"
-        decoding="async"
+        sizes={large ? "192px" : "160px"}
+        placeholder="blur"
+        loading={large ? "lazy" : "eager"}
+        fetchPriority={large ? "auto" : "high"}
         className="h-full w-full object-cover object-top"
       />
     </div>
