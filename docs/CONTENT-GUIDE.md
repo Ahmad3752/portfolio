@@ -29,6 +29,7 @@ built from it. Then add one line to `public/llms.txt` under "Projects".
 | `seoTitle` | ≤ 45 chars | name + main keyword (the site adds " — Ahmad Ali Javed") | AquaPense: YOLO fish detection feeder |
 | `metaDescription` | 120–155 chars | starts "Case study:", says what it does, includes 1 number and the main keyword | Case study: a fish feeder that watches the fish… 94.5% mAP50… |
 | `timeline` | | month–month or year | Sep 2026 – Present |
+| `updated` | YYYY-MM-DD | the day the page last changed. **Change it on every edit**: it drives the sitemap date and the automatic Bing ping | 2026-12-21 |
 | `role` | 1 line | what **you** did | Data pipeline, sensing and hardware… |
 | `team` | | "Solo" or "Team of N" (+ partner) | Team of 3, NUST SEECS with NARC |
 | `description` | 1 paragraph | the home page card | |
@@ -45,11 +46,15 @@ built from it. Then add one line to `public/llms.txt` under "Projects".
 ### Checklist before publishing
 
 - [ ] `seoTitle` ≤ 45 characters, `metaDescription` 120–155 characters
+- [ ] `updated` set to today (also `SITE_UPDATED` / `HIRE_UPDATED` in `src/app/sitemap.js` if the home or hire page changed, and `updated` on a blog post you edit)
 - [ ] Every result is real and you could show where it came from
 - [ ] FAQ questions read like real Google searches
 - [ ] Line added to `public/llms.txt`
 - [ ] `npm run build` passes
-- [ ] After deploy: Search Console → URL inspection → **Request indexing** for the new page
+- [ ] After deploy, automatic: the sitemap shows the new date (Google re-crawls changed pages first) and the
+      **IndexNow** GitHub Action tells Bing about every page updated in the last 3 days
+      (`.github/workflows/indexnow.yml`; check it under the repo's Actions tab)
+- [ ] Optional, for important new pages: Search Console → URL inspection → **Request indexing**
 - [ ] Share it on LinkedIn, and link the page from the project's GitHub README
 
 ---

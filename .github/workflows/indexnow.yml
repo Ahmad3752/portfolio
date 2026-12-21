@@ -1,0 +1,92 @@
+# Tells Bing (and the other IndexNow engines; ChatGPT search and Copilot use Bing) about new or
+# changed pages as soon as Vercel finishes a production deploy.
+#
+# Which pages: every sitemap URL whose lastmod is within the last RECENT_DAYS days. So when you
+# add or edit a project, set its `updated` date in src/data/projects.js (see docs/CONTENT-GUIDE.md).
+# Run it by hand from the Actions tab with "all" ticked to send every page.
+#
+# The key is public by design: Bing checks it at https://ahmadjaved.vercel.app/<key>.txt.
+
+name: IndexNow
+
+on:
+  deployment_status:
+  workflow_dispatch:
+    inputs:
+      all:
+        description: "Send every page in the sitemap, not only recently updated ones"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' &&
+       github.event.deployment.environment == 'Production')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SITE: https://ahmadjaved.vercel.app
+      INDEXNOW_KEY: 444301baa6fe7745612704d17bc2fab4
+      RECENT_DAYS: "3"
+      SEND_ALL: ${{ github.event.inputs.all || 'false' }}
+    steps:
+      - name: Send changed pages to IndexNow
+        run: |
+          python3 - <<'PY'
+          import datetime, json, os, re, sys, time, urllib.request
+
+          site = os.environ["SITE"]
+          key = os.environ["INDEXNOW_KEY"]
+          send_all = os.environ["SEND_ALL"] == "true"
+          cutoff = datetime.date.today() - datetime.timedelta(days=int(os.environ["RECENT_DAYS"]))
+
+          def get(url):
+              with urllib.request.urlopen(url, timeout=20) as r:
+                  return r.read().decode("utf-8")
+
+          # The key file must be live before Bing will accept the ping.
+          for attempt in range(6):
+              try:
+                  if get(f"{site}/{key}.txt").strip() == key:
+                      break
+              except Exception as e:
+                  print("key file not reachable yet:", e)
+              time.sleep(10)
+          else:
+              sys.exit("IndexNow key file is not served; nothing sent.")
+
+          sitemap = get(f"{site}/sitemap.xml")
+          urls = []
+          for block in re.findall(r"<url>(.*?)</url>", sitemap, re.S):
+              loc = re.search(r"<loc>(.*?)</loc>", block).group(1).strip()
+              mod = re.search(r"<lastmod>(.*?)</lastmod>", block)
+              day = datetime.date.fromisoformat(mod.group(1)[:10]) if mod else None
+              if send_all or (day and day >= cutoff):
+                  urls.append(loc)
+
+          if not urls:
+              print("No pages updated in the last", os.environ["RECENT_DAYS"], "days; nothing sent.")
+              sys.exit(0)
+
+          host = site.split("://", 1)[1]
+          body = json.dumps({
+              "host": host,
+              "key": key,
+              "keyLocation": f"{site}/{key}.txt",
+              "urlList": urls,
+          }).encode("utf-8")
+          req = urllib.request.Request(
+              "https://api.indexnow.org/indexnow",
+              data=body,
+              headers={"Content-Type": "application/json; charset=utf-8"},
+          )
+          with urllib.request.urlopen(req, timeout=20) as r:
+              print("IndexNow answered", r.status, "for", len(urls), "pages:")
+          for u in urls:
+              print(" -", u)
+          PY

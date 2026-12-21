@@ -12,6 +12,8 @@
 //   seoTitle        Search result title, under ~45 characters (" — Ahmad Ali Javed" is added)
 //   metaDescription Search result text, 120–155 characters, with the main keyword and one number
 //   timeline        "Sep 2026 – Present", "2025"…
+//   updated         Date the page last changed, "YYYY-MM-DD". Change it on every edit: the sitemap
+//                   sends it to Google so changed pages are re-crawled first.
 //   role            What I did, one line
 //   team            "Solo", "Team of 3"…
 //   description     Home page card text (one paragraph)
@@ -37,6 +39,7 @@ export const projects = {
             metaDescription:
                 "Case study: a fish feeder that watches the fish and tests the water first. YOLO11n detector at 94.5% mAP50 on unseen footage, ESP32 sensors, two cameras.",
             timeline: "Sep 2026 – Present",
+            updated: "2026-12-21",
             role: "Data pipeline, sensing and hardware; detector and dashboard work",
             team: "Team of 3, NUST SEECS with NARC",
             description:
@@ -109,6 +112,7 @@ export const projects = {
             metaDescription:
                 "Case study: an AI app that reads developer CVs and scores them across 8 categories for 8 job roles. LangGraph, FastAPI, React, Redis. Used by 300+ people.",
             timeline: "Apr – May 2026",
+            updated: "2026-12-21",
             role: "Built it end to end: AI pipeline, back end, front end, deployment",
             team: "Solo",
             description:
@@ -176,6 +180,7 @@ export const projects = {
             metaDescription:
                 "Case study: a React and Node.js app deployed on Amazon EKS with Docker, ECR, Helm and GitHub Actions, using GitHub OIDC so no AWS keys are stored in CI.",
             timeline: "Jul – Aug 2026",
+            updated: "2026-12-21",
             role: "Designed and built the deployment platform and CI/CD",
             team: "Solo",
             description:
@@ -243,6 +248,7 @@ export const projects = {
             metaDescription:
                 "Case study: an AI platform that reads academic CVs, extracts 15+ fields into PostgreSQL and scores candidates on education, research and experience.",
             timeline: "2025",
+            updated: "2026-12-21",
             role: "Full-stack developer: back end, AI pipeline and front end",
             team: "Team project",
             description:
