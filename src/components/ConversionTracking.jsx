@@ -5,7 +5,8 @@ import { track } from "@vercel/analytics";
 
 // Records the clicks that matter for a portfolio, wherever the link is on the page:
 //   cv_download   - any link to a .pdf (the CV)
-//   contact_click - any mailto: link
+//   hire_me_click - the "Hire me" buttons (mailto)
+//   contact_click - any other mailto: link
 //   profile_click - links to GitHub or LinkedIn
 // Each event goes to Vercel Analytics (custom events show on paid Vercel plans) and to
 // Google Analytics when NEXT_PUBLIC_GA_ID is set (see layout.js).
@@ -25,8 +26,9 @@ export default function ConversionTracking() {
             const found = eventFor(link.getAttribute("href") || "");
             if (!found) return;
 
-            const [name, params] = found;
+            let [name, params] = found;
             const label = (link.getAttribute("aria-label") || link.textContent || "").trim().slice(0, 40);
+            if (name === "contact_click" && /hire/i.test(label)) name = "hire_me_click";
             const data = { ...params, label };
 
             track(name, data);

@@ -358,18 +358,23 @@ const Skiper36 = () => {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.4 }}
           >
+            {/* Clicking anywhere on the dimmed background closes the view */}
             <div
-              className={`absolute inset-0 backdrop-blur-md ${
+              onClick={() => setProfileRevealed(false)}
+              aria-hidden="true"
+              className={`absolute inset-0 cursor-pointer backdrop-blur-md ${
                 isDark ? "bg-black/60" : "bg-white/70"
               }`}
             />
 
+            {/* Sits below the fixed 64px navbar so it never lands on "Hire me" */}
             <button
               onClick={() => setProfileRevealed(false)}
               aria-label="Close profile view"
-              className="absolute right-6 top-6 z-20 flex h-9 w-9 items-center justify-center rounded-sm border border-[var(--p-card-border)] bg-[var(--p-card-bg)] text-[var(--p-text-primary)] hover:border-red-600 hover:text-red-600 transition-colors"
+              className="absolute right-4 top-20 z-20 flex h-11 items-center gap-2 rounded-sm border border-[var(--p-card-border)] bg-[var(--p-card-bg)] px-3 font-mono text-sm text-[var(--p-text-primary)] hover:border-red-600 hover:text-red-600 transition-colors md:right-8 md:top-24"
             >
               <X size={18} />
+              Close
             </button>
 
             <motion.div
