@@ -44,9 +44,13 @@ export default function FloatingActions() {
     const ExpandButton = ({ icon, text, onClick, href, internal = false, alwaysExpanded = false }) => {
         // On mobile: all buttons are icon-only (40px). On desktop: alwaysExpanded buttons stay open.
         const shouldExpand = !isMobile && alwaysExpanded;
+        // Actions without a destination are buttons, not links (search engines expect every <a> to have an href).
+        const Tag = href ? motion.a : motion.button;
 
         return (
-            <motion.a
+            <Tag
+                type={href ? undefined : "button"}
+                aria-label={text}
                 initial={shouldExpand ? "hover" : "rest"}
                 animate={shouldExpand ? "hover" : "rest"}
                 whileHover={!isMobile ? "hover" : undefined}
@@ -79,7 +83,7 @@ export default function FloatingActions() {
                         {text}
                     </motion.span>
                 )}
-            </motion.a>
+            </Tag>
         );
     };
 

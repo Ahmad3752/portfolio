@@ -1,8 +1,13 @@
 // Blog posts, newest first. Each post's page lives in src/app/blog/<slug>/page.jsx.
+// seoTitle and description are what search results show (keep them under ~60 and ~160 characters);
+// title and summary are what the blog itself shows.
 export const posts = [
     {
         slug: "aquapense-part-1",
         title: "Teaching a camera to feed fish: AquaPense, part 1",
+        seoTitle: "AquaPense part 1: teaching a camera to feed fish",
+        description:
+            "A fish feeder that watches the fish and tests the water first: a YOLO11n detector at 94.5% mAP50 on unseen footage, plus ESP32 sensors.",
         date: "2026-12-18",
         readTime: "12 min read",
         summary:
@@ -12,6 +17,9 @@ export const posts = [
     {
         slug: "federated-emotion-recognition",
         title: "Training on children’s faces without collecting them",
+        seoTitle: "Federated emotion recognition in autistic children",
+        description:
+            "How we trained one emotion-recognition model across three simulated clinics with federated learning, no photo leaving its clinic: 84.9% accuracy.",
         date: "2026-06-26",
         readTime: "7 min read",
         summary:

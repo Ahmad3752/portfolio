@@ -2,22 +2,28 @@ import Image from "next/image";
 import Link from "next/link";
 import BlogThemeToggle from "@/components/BlogThemeToggle";
 import { posts, formatDate } from "@/data/blog";
+import { JsonLd, blogPostingJsonLd } from "@/lib/seo";
 
 import detections from "../../../../public/blog/aquapense/detections.png";
 import trainingCurves from "../../../../public/blog/aquapense/training-curves.png";
 import alerts from "../../../../public/blog/aquapense/alerts.png";
 
 const post = posts.find((p) => p.slug === "aquapense-part-1");
+const SHARE_IMAGE = "/blog/aquapense/detections.png";
 
 export const metadata = {
-    title: `${post.title} — Ahmad Ali Javed`,
-    description: post.summary,
+    title: post.seoTitle,
+    description: post.description,
+    alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {
         title: post.title,
-        description: post.summary,
+        description: post.description,
         type: "article",
+        url: `/blog/${post.slug}`,
+        siteName: "Ahmad Ali Javed",
         publishedTime: post.date,
-        images: ["/blog/aquapense/detections.png"],
+        authors: ["Ahmad Ali Javed"],
+        images: [SHARE_IMAGE],
     },
 };
 
@@ -40,6 +46,7 @@ const results = [
 export default function AquaPensePart1() {
     return (
         <main className="blog-wrap">
+            <JsonLd data={blogPostingJsonLd(post, SHARE_IMAGE)} />
             <nav className="blog-nav" aria-label="Blog">
                 <Link href="/blog">← All posts</Link>
                 <span className="blog-nav-end">

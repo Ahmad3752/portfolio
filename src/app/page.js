@@ -10,6 +10,7 @@ import Skills from "@/components/Skills";
 import PublicationsCertifications from "@/components/PublicationsCertifications";
 import { PreLoader_006 } from "@/components/skiper15";
 import Navbar from "@/components/Navbar";
+import { JsonLd, profilePageJsonLd } from "@/lib/seo";
 
 // The loading screen plays once per visit (browser tab). Coming back from the
 // blog in the same tab skips it: `introShown` covers in-app navigation, and the
@@ -42,6 +43,7 @@ export default function Home() {
 
   return (
     <main className="relative w-full">
+      <JsonLd data={profilePageJsonLd} />
       <AnimatePresence mode="popLayout">
         {showPreloader && (
           <motion.div

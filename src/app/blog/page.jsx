@@ -2,9 +2,22 @@ import Link from "next/link";
 import BlogThemeToggle from "@/components/BlogThemeToggle";
 import { posts, formatDate } from "@/data/blog";
 
+const title = "Blog: computer vision and ML — Ahmad Ali Javed";
+const description =
+    "Write-ups by Ahmad Ali Javed on computer vision, federated learning and product engineering: the decisions, the numbers, and what didn’t work.";
+
 export const metadata = {
-    title: "Blog — Ahmad Ali Javed",
-    description: "Write-ups on what I build and research: the decisions, the numbers, and what didn’t work.",
+    title,
+    description,
+    alternates: { canonical: "/blog" },
+    openGraph: {
+        type: "website",
+        url: "/blog",
+        siteName: "Ahmad Ali Javed",
+        title,
+        description,
+        images: ["/Ahmad_ali_profile.png"],
+    },
 };
 
 export default function BlogIndex() {
@@ -29,7 +42,8 @@ export default function BlogIndex() {
                 </span>
             </h1>
             <p className="blog-intro">
-                Write-ups on what I build and research: the decisions, the numbers, and what didn’t work.
+                Write-ups on what I build and research, mostly computer vision, federated learning and product
+                engineering: the decisions, the numbers, and what didn’t work.
             </p>
 
             <ul className="blog-list" aria-label="Posts">

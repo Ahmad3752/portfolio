@@ -409,19 +409,22 @@ const InteractiveMeshCanvas = ({
   );
 };
 
-// Shared "front page" stack — identical on mobile layout and desktop reveal overlay
-const ProfileStack = ({ large = false }: { large?: boolean }) => (
+// Shared "front page" stack — identical on mobile layout and desktop reveal overlay.
+// The name is the H1 on mobile; on desktop (large) the name card is the H1, so here it is a <p>.
+const ProfileStack = ({ large = false }: { large?: boolean }) => {
+  const NameTag = large ? "p" : "h1";
+  return (
   <>
     <span className="font-mono text-sm text-[var(--p-text-secondary)] mb-1">
       Hello, I&apos;m
     </span>
-    <h1
+    <NameTag
       className={`font-mono ${
         large ? "text-5xl" : "text-4xl"
       } font-bold text-[var(--p-text-primary)] leading-tight mb-5`}
     >
       Ahmad Ali <span className="text-red-600">Javed</span>
-    </h1>
+    </NameTag>
 
     {/* Profile photo — rounded square */}
     <div
@@ -465,7 +468,8 @@ const ProfileStack = ({ large = false }: { large?: boolean }) => (
       building AI products, computer vision systems and cloud deployments.
     </p>
   </>
-);
+  );
+};
 
 const Skiper36 = () => {
   const isMobile = useMediaQuery("(max-width: 767px)");
@@ -519,6 +523,7 @@ const Skiper36 = () => {
             href="https://github.com/Ahmad3752"
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="GitHub profile"
             className="flex h-10 w-10 items-center justify-center rounded-sm border border-[var(--p-card-border)] bg-[var(--p-card-bg)] text-[var(--p-text-primary)]"
           >
             <FaGithubAlt size={20} />
@@ -527,12 +532,14 @@ const Skiper36 = () => {
             href="https://www.linkedin.com/in/ahmad-ali-javed"
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="LinkedIn profile"
             className="flex h-10 w-10 items-center justify-center rounded-sm border border-[var(--p-card-border)] bg-[var(--p-card-bg)] text-[var(--p-text-primary)]"
           >
             <FaLinkedinIn size={20} />
           </a>
           <a
             href="mailto:ajaved.bsds23seecs@seecs.edu.pk"
+            aria-label="Email Ahmad"
             className="flex h-10 w-10 items-center justify-center rounded-sm border border-[var(--p-card-border)] bg-[var(--p-card-bg)] text-[var(--p-text-primary)]"
           >
             <HiMail size={20} />
@@ -540,6 +547,7 @@ const Skiper36 = () => {
           <a
             href="/ahmad_ali_.pdf"
             download="Ahmad-Ali-Javed-CV.pdf"
+            aria-label="Download CV (PDF)"
             className="flex h-10 w-10 items-center justify-center rounded-sm border border-[var(--p-card-border)] bg-[var(--p-card-bg)] text-[var(--p-text-primary)]"
           >
             <HiOutlineDocumentDownload size={20} />
@@ -606,7 +614,8 @@ const Skiper36 = () => {
         "
       >
         <span className="block">Hello, I&apos;m</span>
-        <span className="block">Ahmad Ali Javed</span>
+        {/* The page's one H1 on desktop (and in the server HTML that search engines read) */}
+        <h1 className="block">Ahmad Ali Javed</h1>
       </div>
 
       {/* Role card */}

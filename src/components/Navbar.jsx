@@ -90,7 +90,7 @@ export default function Navbar() {
                 <a
                     href="#home"
                     onClick={(e) => goTo(e, "home")}
-                    aria-label="Ahmad Ali Javed, back to top"
+                    aria-label="AJ, Ahmad Ali Javed, back to top"
                     className="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm border border-red-700/70 bg-red-700/10 font-mono text-sm font-extrabold tracking-tight text-[var(--p-text-primary)] transition-colors hover:bg-red-700/25"
                 >
                     AJ

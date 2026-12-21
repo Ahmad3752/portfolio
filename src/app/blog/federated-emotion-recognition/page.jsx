@@ -2,19 +2,29 @@ import Link from "next/link";
 import { Lock } from "lucide-react";
 import BlogThemeToggle from "@/components/BlogThemeToggle";
 import { posts, formatDate } from "@/data/blog";
+import { JsonLd, blogPostingJsonLd } from "@/lib/seo";
 
 const post = posts.find((p) => p.slug === "federated-emotion-recognition");
 
 const PAPER_URL = "https://drive.google.com/file/d/1JYKsqLG8WUMA-BMOnposZ804msbv9y_6/view";
 
+// This post has no images of its own yet, so link previews use the profile photo.
+// Swap in a results chart (1200x630) when there is one.
+const SHARE_IMAGE = "/Ahmad_ali_profile.png";
+
 export const metadata = {
-    title: `${post.title} — Ahmad Ali Javed`,
-    description: post.summary,
+    title: post.seoTitle,
+    description: post.description,
+    alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {
         title: post.title,
-        description: post.summary,
+        description: post.description,
         type: "article",
+        url: `/blog/${post.slug}`,
+        siteName: "Ahmad Ali Javed",
         publishedTime: post.date,
+        authors: ["Ahmad Ali Javed"],
+        images: [SHARE_IMAGE],
     },
 };
 
@@ -83,6 +93,7 @@ function MetricsTable({ caption, first, rows, boldLast }) {
 export default function FederatedEmotionRecognition() {
     return (
         <main className="blog-wrap">
+            <JsonLd data={blogPostingJsonLd(post, SHARE_IMAGE)} />
             <nav className="blog-nav" aria-label="Blog">
                 <Link href="/blog">← All posts</Link>
                 <span className="blog-nav-end">

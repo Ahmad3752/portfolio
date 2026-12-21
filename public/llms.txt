@@ -1,0 +1,20 @@
+# Ahmad Ali Javed
+
+> Software and product engineer and Data Science student at NUST SEECS, Islamabad, Pakistan. Works on Imagine Computer, ImagineArt's AI app builder, and is building AquaPense, a computer-vision fish feeder, as a final year project.
+
+## About
+- [Portfolio home](https://ahmadjaved.vercel.app/): experience, projects, skills, publications and contact
+- [CV (PDF)](https://ahmadjaved.vercel.app/ahmad_ali_.pdf)
+
+## Blog
+- [Teaching a camera to feed fish: AquaPense, part 1](https://ahmadjaved.vercel.app/blog/aquapense-part-1): YOLO11n fish detector (94.5% mAP50 on unseen footage), ESP32 water sensors, feed experiments
+- [Training on children's faces without collecting them](https://ahmadjaved.vercel.app/blog/federated-emotion-recognition): federated learning for facial emotion recognition across three simulated clinics (84.9% accuracy)
+
+## Projects
+- [DevLens](https://github.com/Ahmad3752/DevLens): AI developer CV scoring platform, LangGraph extraction, 300+ users
+- [EKS Microservices Platform](https://github.com/Ahmad3752/eks-microservices-platform): cloud-native Kubernetes deployment on AWS
+- [TALASH](https://github.com/Ahmad3752/Talash): AI CV processing and candidate evaluation
+
+## Profiles
+- [GitHub](https://github.com/Ahmad3752)
+- [LinkedIn](https://www.linkedin.com/in/ahmad-ali-javed)

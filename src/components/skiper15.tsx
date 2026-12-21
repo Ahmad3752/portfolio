@@ -146,10 +146,9 @@ export const PreLoader_006 = () => {
               </div>
             </div>
             <hr className="opacity-10" />
-            <div className="max-w-xs p-4 text-sm font-medium text-[#121212]/20">
-              Lorem ipsum dolor sit amet consectetur adipisicing elit. Incidunt
-              perferendis eum pariatur dolore, quod ipsum expedita ducimus,
-              veritatis atque sit fuga, aspernatur optio sunt repellat.
+            <div className="max-w-xs p-4 text-sm font-medium text-[#121212]/60">
+              Product engineering intern at ImagineArt. Building AquaPense, a
+              computer-vision fish feeder, at NUST SEECS.
             </div>
           </motion.div>
         )}
