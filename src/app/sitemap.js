@@ -1,7 +1,9 @@
 import { posts } from "@/data/blog";
+import { projects } from "@/data/projects";
 import { SITE_URL } from "@/lib/seo";
 
-// Served at /sitemap.xml. New blog posts in src/data/blog.js are added automatically.
+// Served at /sitemap.xml. New blog posts (src/data/blog.js) and projects (src/data/projects.js)
+// are added automatically.
 export default function sitemap() {
     return [
         { url: `${SITE_URL}/`, changeFrequency: "monthly", priority: 1 },
@@ -11,6 +13,11 @@ export default function sitemap() {
             lastModified: post.date,
             changeFrequency: "yearly",
             priority: 0.7,
+        })),
+        ...projects.webApp.map((project) => ({
+            url: `${SITE_URL}/projects/${project.slug}`,
+            changeFrequency: "monthly",
+            priority: 0.6,
         })),
     ];
 }

@@ -58,7 +58,8 @@ export const PreLoader_006 = () => {
   useEffect(() => {
     if (progress >= 100) return;
 
-    const delays = [250, 250, 100, 250, 250, 100, 300, 250, 250, 500];
+    // About 1.2 s to 100% (the home page hides the loader at 1.5 s).
+    const delays = [120, 120, 60, 120, 120, 60, 150, 120, 120, 200];
 
     const currentStep = Math.floor(progress / 10);
 

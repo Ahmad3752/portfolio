@@ -3,7 +3,18 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { Providers } from "./providers";
+import Script from "next/script";
 import { JsonLd, SITE_URL, siteJsonLd } from "@/lib/seo";
+import ConversionTracking from "@/components/ConversionTracking";
+
+// Set these in Vercel (Project → Settings → Environment Variables), then redeploy:
+//   GOOGLE_SITE_VERIFICATION  the content="..." code from Search Console's "HTML tag" method
+//   NEXT_PUBLIC_GA_ID         the Google Analytics 4 measurement ID, like G-XXXXXXXXXX
+// Until they are set, nothing extra is added to the page.
+const GOOGLE_SITE_VERIFICATION = process.env.GOOGLE_SITE_VERIFICATION?.trim();
+const GA_ID = /^G-[A-Z0-9]+$/.test(process.env.NEXT_PUBLIC_GA_ID?.trim() ?? "")
+  ? process.env.NEXT_PUBLIC_GA_ID.trim()
+  : null;
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -34,6 +45,7 @@ export const metadata = {
     images: ["/Ahmad_ali_profile.png"],
   },
   twitter: { card: "summary_large_image" },
+  ...(GOOGLE_SITE_VERIFICATION ? { verification: { google: GOOGLE_SITE_VERIFICATION } } : {}),
 };
 
 export default function RootLayout({ children }) {
@@ -42,16 +54,29 @@ export default function RootLayout({ children }) {
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {/* Skip the home loading screen if it already played in this tab (see page.js). */}
+        {/* Skip the home loading screen if it already played in this tab, or the visitor asks
+            for less motion (see page.js). Runs before paint, so the loader never flashes. */}
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "try{if(sessionStorage.getItem('pf-intro-seen')==='1')document.documentElement.classList.add('intro-seen')}catch(e){}",
+              "try{if(sessionStorage.getItem('pf-intro-seen')==='1'||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro-seen')}catch(e){}",
           }}
         />
         <JsonLd data={siteJsonLd} />
         <Providers>{children}</Providers>
         <Analytics />
+        <ConversionTracking />
+        {GA_ID && (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
+              strategy="afterInteractive"
+            />
+            <Script id="ga4" strategy="afterInteractive">
+              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());gtag('config','${GA_ID}');`}
+            </Script>
+          </>
+        )}
       </body>
     </html>
   );

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMediaQuery } from "@custom-react-hooks/use-media-query";
+import { useMediaQuery } from "@/lib/useMediaQuery";
 import { AnimatePresence, motion } from "framer-motion";
 import React, { useState } from "react";
 import { useTheme } from "next-themes";
@@ -13,9 +13,10 @@ const Skiper35 = () => {
   const isDark = (resolvedTheme ?? "dark") !== "light";
 
   const activeColor = isDark ? "#F1F1F1" : "#1c1916";
+  // Dimmed, but still readable: at least 4.5:1 contrast on the page background (WCAG AA).
   const inactiveColor = isDark
-    ? "rgba(241,241,241,0.3)"
-    : "rgba(28,25,22,0.3)";
+    ? "rgba(241,241,241,0.55)"
+    : "rgba(28,25,22,0.65)";
 
   const allProjects = [...projectData.webApp];
 
@@ -153,6 +154,12 @@ const Skiper35 = () => {
 
                     {/* Links */}
                     <div className="mt-4 flex flex-wrap gap-2">
+                      <a
+                        href={`/projects/${project.slug}`}
+                        className="inline-flex items-center gap-1.5 rounded-sm border border-[var(--p-card-border)] bg-[var(--p-card-bg)] px-3 py-1.5 text-xs font-mono text-[var(--p-text-secondary)] hover:bg-[var(--p-pill-bg)] transition-colors"
+                      >
+                        Project details →
+                      </a>
                       {project.blog && (
                         <a
                           href={project.blog}

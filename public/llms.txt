@@ -11,9 +11,10 @@
 - [Training on children's faces without collecting them](https://ahmadjaved.vercel.app/blog/federated-emotion-recognition): federated learning for facial emotion recognition across three simulated clinics (84.9% accuracy)
 
 ## Projects
-- [DevLens](https://github.com/Ahmad3752/DevLens): AI developer CV scoring platform, LangGraph extraction, 300+ users
-- [EKS Microservices Platform](https://github.com/Ahmad3752/eks-microservices-platform): cloud-native Kubernetes deployment on AWS
-- [TALASH](https://github.com/Ahmad3752/Talash): AI CV processing and candidate evaluation
+- [AquaPense](https://ahmadjaved.vercel.app/projects/aquapense): smart fish feeder final year project (computer vision, YOLO11, ESP32 sensors)
+- [DevLens](https://ahmadjaved.vercel.app/projects/devlens): AI developer CV scoring platform, LangGraph extraction, 300+ users ([live app](https://devlens-82ur.onrender.com/), [code](https://github.com/Ahmad3752/DevLens))
+- [EKS Microservices Platform](https://ahmadjaved.vercel.app/projects/eks-microservices-platform): cloud-native Kubernetes deployment on AWS ([code](https://github.com/Ahmad3752/eks-microservices-platform))
+- [TALASH](https://ahmadjaved.vercel.app/projects/talash): AI CV processing and candidate evaluation ([code](https://github.com/Ahmad3752/Talash))
 
 ## Profiles
 - [GitHub](https://github.com/Ahmad3752)

@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
 import HeroPage from "@/components/HeroPage";
-import Projects from "./Projects";
+import Projects from "@/components/ProjectsSection";
 import Experience from "@/components/Experience";
 import Skills from "@/components/Skills";
 import PublicationsCertifications from "@/components/PublicationsCertifications";
@@ -16,6 +16,7 @@ import { JsonLd, profilePageJsonLd } from "@/lib/seo";
 // blog in the same tab skips it: `introShown` covers in-app navigation, and the
 // sessionStorage key covers a full page load (layout.js hides it before paint).
 const INTRO_KEY = "pf-intro-seen";
+const INTRO_MS = 1500; // matches the loader's progress steps in skiper15.tsx
 let introShown = false;
 
 export default function Home() {
@@ -29,16 +30,25 @@ export default function Home() {
     } catch {}
     introShown = true;
 
-    if (seen) {
+    // Skip the intro for repeat views and for visitors who ask for less motion.
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (seen || reduceMotion) {
       setShowPreloader(false);
       return;
     }
 
-    const timer = setTimeout(() => {
-      setShowPreloader(false);
-    }, 3000);
+    // Short intro (the page is already rendered underneath). A tap, click or Escape ends it early.
+    const hide = () => setShowPreloader(false);
+    const onKey = (event) => {
+      if (event.key === "Escape") hide();
+    };
+    const timer = setTimeout(hide, INTRO_MS);
+    window.addEventListener("keydown", onKey);
 
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("keydown", onKey);
+    };
   }, []);
 
   return (
@@ -50,8 +60,9 @@ export default function Home() {
             key="preloader"
             initial={{ y: 0 }}
             exit={{ y: "-100%" }}
-            transition={{ duration: 1, ease: [0.785, 0.135, 0.15, 0.86] }}
+            transition={{ duration: 0.7, ease: [0.785, 0.135, 0.15, 0.86] }}
             className="preloader-wrap fixed inset-0 z-[999]"
+            onPointerDown={() => setShowPreloader(false)}
           >
             <PreLoader_006 />
           </motion.div>

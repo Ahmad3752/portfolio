@@ -10,7 +10,7 @@ import {
     FaGithubAlt,
 } from "react-icons/fa";
 import { Loader2, Pause, Sun, Moon, Volume2, BookOpen } from "lucide-react";
-import { useMediaQuery } from "@custom-react-hooks/use-media-query";
+import { useMediaQuery } from "@/lib/useMediaQuery";
 import { useTheme } from "next-themes";
 import useVoiceIntro from "@/lib/useVoiceIntro";
 

@@ -1,6 +1,8 @@
 export const projects = {
     webApp: [
         {
+            slug: "aquapense",
+            seoTitle: "AquaPense: smart fish feeder", // search result title, kept short
             title: "AquaPense",
             subtitle: "Smart Fish Feeder: Final Year Project",
             timeline: "Sep 2026 – Present",
@@ -19,6 +21,8 @@ export const projects = {
         },
 
         {
+            slug: "devlens",
+            seoTitle: "DevLens: AI developer CV scoring", // search result title, kept short
             title: "DevLens",
             subtitle: "AI Developer CV Scoring Platform",
             timeline: "Apr – May 2026",
@@ -41,6 +45,8 @@ export const projects = {
         },
 
         {
+            slug: "eks-microservices-platform",
+            seoTitle: "EKS microservices platform on AWS", // search result title, kept short
             title: "EKS Microservices Platform",
             subtitle: "Cloud-Native Kubernetes Deployment on AWS",
             timeline: "Jul – Aug 2026",
@@ -63,6 +69,8 @@ export const projects = {
         },
 
         {
+            slug: "talash",
+            seoTitle: "TALASH: AI CV processing", // search result title, kept short
             title: "TALASH",
             subtitle: "AI-Powered CV Processing & Candidate Evaluation",
             timeline: "2025",

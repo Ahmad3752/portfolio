@@ -88,6 +88,27 @@ export function blogPostingJsonLd(post, image) {
     };
 }
 
+// A project page: the project itself (SoftwareSourceCode, or SoftwareApplication when it is live),
+// made by the person above. Only facts from src/data/projects.js are used.
+export function projectJsonLd(project) {
+    const url = `${SITE_URL}/projects/${project.slug}`;
+    return {
+        "@context": "https://schema.org",
+        "@type": project.live ? "SoftwareApplication" : "SoftwareSourceCode",
+        "@id": `${url}#project`,
+        name: project.title,
+        alternateName: project.subtitle,
+        description: project.description,
+        url,
+        ...(project.live ? { applicationCategory: "WebApplication", operatingSystem: "Web" } : {}),
+        ...(project.github ? { codeRepository: project.github } : {}),
+        ...(project.image ? { image: `${SITE_URL}${project.image}` } : {}),
+        keywords: project.techStack,
+        author: { "@type": "Person", "@id": PERSON_ID, name: "Ahmad Ali Javed", url: `${SITE_URL}/` },
+        isPartOf: { "@id": WEBSITE_ID },
+    };
+}
+
 // Renders one JSON-LD block. "<" is escaped so text in the data can never close the script tag.
 export function JsonLd({ data }) {
     return (
