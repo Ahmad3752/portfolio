@@ -5,8 +5,9 @@ import BlogThemeToggle from "@/components/BlogThemeToggle";
 import { projects } from "@/data/projects";
 import { JsonLd, projectJsonLd } from "@/lib/seo";
 
-// One page per project, so a search for the project's name has a page to land on.
-// Everything shown comes from src/data/projects.js (the same text as the home page cards).
+// The case-study template. Every project page has the same sections, filled from the
+// project's boxes in src/data/projects.js (see docs/CONTENT-GUIDE.md). Do not write a
+// project's text here: add or edit it in the data file.
 const all = projects.webApp;
 const find = (slug) => all.find((p) => p.slug === slug);
 
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }) {
     if (!project) return {};
 
     const title = `${project.seoTitle ?? project.title} — Ahmad Ali Javed`;
-    const description = shorten(project.description, 155);
+    const description = project.metaDescription ?? shorten(project.description, 155);
     const image = project.image ?? "/Ahmad_ali_profile.png";
     return {
         title,
@@ -53,6 +54,7 @@ export default async function ProjectPage({ params }) {
     const project = find(slug);
     if (!project) notFound();
 
+    const cs = project.caseStudy;
     const others = all.filter((p) => p.slug !== slug);
 
     return (
@@ -68,11 +70,14 @@ export default async function ProjectPage({ params }) {
 
             <article>
                 <header className="post-header">
-                    <p className="blog-meta">
-                        Project · {project.timeline}
-                    </p>
+                    <p className="blog-meta">Case study</p>
                     <h1 className="post-h1">{project.title}</h1>
                     <p className="post-dek">{project.subtitle}</p>
+                    <dl className="cs-facts">
+                        <div><dt>When</dt><dd>{project.timeline}</dd></div>
+                        {project.team && <div><dt>Team</dt><dd>{project.team}</dd></div>}
+                        {project.role && <div><dt>My role</dt><dd>{project.role}</dd></div>}
+                    </dl>
                 </header>
 
                 {project.image && (
@@ -89,8 +94,58 @@ export default async function ProjectPage({ params }) {
                 )}
 
                 <div className="post">
-                    <h2>What it is</h2>
-                    <p>{project.description}</p>
+                    {cs ? (
+                        <>
+                            <h2>The problem</h2>
+                            <p>{cs.problem}</p>
+
+                            <h2>What I built</h2>
+                            <p>{cs.solution}</p>
+
+                            {cs.results?.length > 0 && (
+                                <div className="cs-results" aria-label="Results">
+                                    {cs.results.map((r) => (
+                                        <div key={r.label}>
+                                            <p className="v">{r.value}</p>
+                                            <p className="l">{r.label}</p>
+                                        </div>
+                                    ))}
+                                </div>
+                            )}
+
+                            <h2>My role</h2>
+                            <p>{cs.myRole}</p>
+
+                            <h2>How it works</h2>
+                            <ol className="loop" aria-label={`How ${project.title} works`}>
+                                {cs.howItWorks.map((step, i) => (
+                                    <li key={step.title} className="cs-step">
+                                        <span className="n" aria-hidden="true">{i + 1}</span>
+                                        <div>
+                                            <p className="st">{step.title}</p>
+                                            <p className="d">{step.text}</p>
+                                        </div>
+                                    </li>
+                                ))}
+                            </ol>
+
+                            {cs.lessons?.length > 0 && (
+                                <>
+                                    <h2>What I learned</h2>
+                                    <ul className="cs-lessons">
+                                        {cs.lessons.map((l) => (
+                                            <li key={l}>{l}</li>
+                                        ))}
+                                    </ul>
+                                </>
+                            )}
+                        </>
+                    ) : (
+                        <>
+                            <h2>What it is</h2>
+                            <p>{project.description}</p>
+                        </>
+                    )}
 
                     <h2>Built with</h2>
                     <ul className="blog-tags" aria-label="Technologies">
@@ -125,6 +180,23 @@ export default async function ProjectPage({ params }) {
                             </ul>
                         </>
                     )}
+
+                    {cs?.faqs?.length > 0 && (
+                        <>
+                            <h2>Questions</h2>
+                            {cs.faqs.map((f) => (
+                                <section key={f.q}>
+                                    <h3>{f.q}</h3>
+                                    <p>{f.a}</p>
+                                </section>
+                            ))}
+                        </>
+                    )}
+
+                    <aside className="cs-cta">
+                        <p>Need something like {project.title} built for your team?</p>
+                        <Link className="btn" href="/hire">See what I can build for you</Link>
+                    </aside>
                 </div>
 
                 <footer className="post-foot">
@@ -137,9 +209,6 @@ export default async function ProjectPage({ params }) {
                                 {i < others.length - 1 ? ", " : "."}
                             </span>
                         ))}
-                    </p>
-                    <p>
-                        Need something like this built? <Link href="/hire">See what I can build for you</Link>.
                     </p>
                 </footer>
             </article>

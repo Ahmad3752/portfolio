@@ -211,3 +211,19 @@
   .bars li { padding: 12px 14px; }
   .post pre { font-size: 12.5px; white-space: pre; }
 }
+
+/* ── Case-study pages (/projects/<slug>) ── */
+.cs-facts { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0 0 8px; padding: 0; font: 500 13px/1.5 var(--font-geist-mono), monospace; color: var(--p-text-secondary); }
+.cs-facts dt { display: inline; color: var(--p-text-primary); font-weight: 700; margin-right: 6px; }
+.cs-facts dd { display: inline; margin: 0; }
+.cs-results { display: flex; flex-wrap: wrap; gap: 1px; margin: 8px 0 24px; background: var(--p-card-border); border: 1px solid var(--p-card-border); border-radius: 2px; }
+.cs-results > div { flex: 1 1 150px; padding: 20px 18px; background: var(--p-bg-deep); }
+.post .cs-results .v { margin: 0 0 6px; font: 800 26px/1.1 var(--font-geist-mono), monospace; letter-spacing: -0.03em; color: var(--p-text-primary); }
+.post .cs-results .l { margin: 0; font-size: 13px; line-height: 1.45; color: var(--p-text-secondary); }
+.post .loop li.cs-step { grid-template-columns: 40px 1fr; }
+.cs-cta { margin: 48px 0 0; padding: 24px; background: var(--b-accent-soft); border: 1px solid var(--b-accent-line); border-radius: 2px; }
+.post .cs-cta p { margin: 0 0 12px; color: var(--p-text-primary); }
+.cs-cta a.btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; background: #dc2626; color: #fff; font: 700 14px/1 var(--font-geist-mono), monospace; text-decoration: none; border-radius: 2px; }
+.post ul.cs-lessons { margin: 0 0 20px; padding-left: 20px; list-style: disc; color: var(--b-body); }
+.post ul.cs-lessons li { margin-bottom: 12px; }
+.post ul.cs-lessons li::marker { color: var(--b-accent); }

@@ -92,8 +92,31 @@ export function blogPostingJsonLd(post, image) {
 // made by the person above. Only facts from src/data/projects.js are used.
 export function projectJsonLd(project) {
     const url = `${SITE_URL}/projects/${project.slug}`;
+    const faqs = project.caseStudy?.faqs ?? [];
+    const main = projectEntity(project, url);
+    if (!faqs.length) return { "@context": "https://schema.org", ...main };
     return {
         "@context": "https://schema.org",
+        "@graph": [
+            main,
+            {
+                "@type": "FAQPage",
+                "@id": `${url}#faq`,
+                url,
+                isPartOf: { "@id": WEBSITE_ID },
+                about: { "@id": `${url}#project` },
+                mainEntity: faqs.map((f) => ({
+                    "@type": "Question",
+                    name: f.q,
+                    acceptedAnswer: { "@type": "Answer", text: f.a },
+                })),
+            },
+        ],
+    };
+}
+
+function projectEntity(project, url) {
+    return {
         "@type": project.live ? "SoftwareApplication" : "SoftwareSourceCode",
         "@id": `${url}#project`,
         name: project.title,
