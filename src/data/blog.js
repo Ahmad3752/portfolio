@@ -11,7 +11,7 @@ export const posts = [
         date: "2026-12-29",
         readTime: "7 min read",
         summary:
-            "The model only generates text; the harness around it runs the tools, manages the context and says no. Notes on building one layer by layer, from Tejas Kumar’s workshop, plus where I’d be careful, a starter skeleton and a checklist.",
+            "The model only generates text; the harness around it runs the tools, manages the context and says no. How to build one layer by layer, where I’d be careful, a starter skeleton and a checklist.",
         tags: ["AI agents", "Agent harness", "Claude API", "TypeScript"],
     },
     {
