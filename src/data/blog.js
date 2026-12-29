@@ -3,6 +3,18 @@
 // title and summary are what the blog itself shows.
 export const posts = [
     {
+        slug: "agent-harnesses",
+        title: "Building effective agent harnesses",
+        seoTitle: "Building effective agent harnesses: notes and checklist",
+        description:
+            "How to build an AI agent harness: the loop, tools, guardrails, caching, compaction and subagents, with a TypeScript skeleton and a build checklist.",
+        date: "2026-12-29",
+        readTime: "7 min read",
+        summary:
+            "The model only generates text; the harness around it runs the tools, manages the context and says no. Notes on building one layer by layer, from Tejas Kumar’s workshop, plus where I’d be careful, a starter skeleton and a checklist.",
+        tags: ["AI agents", "Agent harness", "Claude API", "TypeScript"],
+    },
+    {
         slug: "aquapense-part-1",
         title: "Teaching a camera to feed fish: AquaPense, part 1",
         seoTitle: "AquaPense part 1: teaching a camera to feed fish",
