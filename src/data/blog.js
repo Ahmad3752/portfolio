@@ -5,14 +5,15 @@ export const posts = [
     {
         slug: "agent-harnesses",
         title: "Building effective agent harnesses",
-        seoTitle: "Building effective agent harnesses: notes and checklist",
+        seoTitle: "Building effective agent harnesses: what broke in mine",
         description:
-            "How to build an AI agent harness: the loop, tools, guardrails, caching, compaction and subagents, with a TypeScript skeleton and a build checklist.",
+            "What went wrong when I let Codex run a real lab with my agent harness, LabPilot: made-up scripts, cells that passed but checked nothing, and the fixes.",
         date: "2026-12-29",
-        readTime: "7 min read",
+        updated: "2026-12-30",
+        readTime: "5 min read",
         summary:
-            "The model only generates text; the harness around it runs the tools, manages the context and says no. How to build one layer by layer, where I’d be careful, a starter skeleton and a checklist.",
-        tags: ["AI agents", "Agent harness", "Claude API", "TypeScript"],
+            "The first time I let Codex run my lab tool on a real lab, it took 35 minutes and I had to type five commands myself. What went wrong in the code around the model, and what I changed.",
+        tags: ["AI agents", "Agent harness", "Claude Code", "Python"],
     },
     {
         slug: "aquapense-part-1",
