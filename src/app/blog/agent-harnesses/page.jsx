@@ -5,8 +5,10 @@ import { JsonLd, blogPostingJsonLd } from "@/lib/seo";
 
 const post = posts.find((p) => p.slug === "agent-harnesses");
 
-const REPO_URL = "https://github.com/Ahmad3752/-LabPilotAgentSkill";
 const TALK_URL = "https://www.youtube.com/watch?v=hUCn9ZnXujQ";
+const CACHING_DOCS = "https://platform.claude.com/docs/en/build-with-claude/prompt-caching";
+const PRICING_DOCS = "https://platform.claude.com/docs/en/about-claude/pricing";
+const COMPACTION_DOCS = "https://platform.claude.com/docs/en/build-with-claude/compaction-threshold";
 
 // This post has no images of its own yet, so link previews use the profile photo.
 const SHARE_IMAGE = "/Ahmad_ali_profile.png";
@@ -27,16 +29,30 @@ export const metadata = {
     },
 };
 
-// Copied from src/labpilot/evaluate.py in the LabPilot repo.
-const errorMarkers = `ERROR_MARKERS = [
-    "No such file or directory",
-    "Traceback (most recent call last)",
-    "JOB FAILED",
-    "command not found",
-    "cannot access",
-    "Permission denied",
-    "Exception in thread",
-]`;
+const loop = `while (true) {
+  budget.check();
+  const reply = await callModel(messages, tools);
+  messages.push({ role: "assistant", content: reply.content });
+  if (reply.stop_reason !== "tool_use") return reply;
+
+  // one result for every call, even if it failed or you said no
+  const results = await runTools(reply.content);
+  messages.push({ role: "user", content: results });
+}`;
+
+const contextSettings = `cache_control: { type: "ephemeral" },
+betas: ["compact-2026-01-12"],
+context_management: { edits: [{
+  type: "compact_20260112",
+  trigger: { type: "input_tokens", value: 90000 },
+}] },`;
+
+// 120 steps, each right 99% of the time.
+// One loop: 0.99^120. Phases: 10 of 12 steps, one retry each: (1 - (1 - 0.99^12)^2)^10.
+const successRates = [
+    { name: "10 phases of 12 steps, one retry each", value: 88, ours: true },
+    { name: "One long loop", value: 30 },
+];
 
 function Ext({ href, children }) {
     return (
@@ -65,8 +81,8 @@ export default function AgentHarnesses() {
                     </p>
                     <h1 className="post-h1">{post.title}</h1>
                     <p className="post-dek">
-                        The first time I let Codex run my lab tool on a real lab, it took 35 minutes and I had to type
-                        five commands myself. I was supposed to type one.
+                        If you ask a language model to delete a file, nothing happens. It can write the command for you,
+                        but some other program has to run it.
                     </p>
                     <ul className="blog-tags" aria-label="Tags">
                         {post.tags.map((tag) => (
@@ -77,119 +93,191 @@ export default function AgentHarnesses() {
 
                 <div className="post">
                     <p>
-                        The tool is called <Ext href={REPO_URL}>LabPilot</Ext>, and I built it with Claude Code in
-                        November. You give it a lab manual in Word. A coding agent (Codex or Claude Code) reads it and
-                        writes the notebook, LabPilot runs that notebook on Google Colab, and you get back a filled-in
-                        copy of the manual to check.
+                        That other program is called an agent harness. Claude Code is one, and so is Codex. The model
+                        inside them only ever produces text, so reading your files, running commands, remembering what
+                        you said an hour ago and asking before it deletes something are all jobs for the code around it.
+                        This post is about how to write that code.
                     </p>
                     <p>
-                        So the agent does the thinking, and about 12,000 lines of Python, tests included, do everything
-                        else: running the code, keeping records, and refusing to do certain things. People call that
-                        second part a harness. Every problem below was in the harness, not in the model. I’ve built one of these, not ten, so read this as notes from one
-                        project.
-                    </p>
-
-                    <h2>It couldn’t start my tool, so it wrote its own</h2>
-                    <p>
-                        On Windows, Codex runs commands as a separate sandbox user, and that user can’t read programs
-                        installed under my account. My Python was installed under my account. So the{" "}
-                        <code>labpilot</code> command failed, and instead of telling me, the agent started writing its own
-                        scripts to run the lab.
-                    </p>
-                    <p>
-                        That’s worse than stopping. All my checks live inside LabPilot, so a script the agent makes up on
-                        the spot skips every one of them, and the result can still look fine at the end.
-                    </p>
-                    <p>
-                        Part of the fix was boring: a rules file that lets Codex run that one command outside the
-                        sandbox. The other part was telling the agent what to do when it’s stuck. The instructions now
-                        say that if a LabPilot command is refused or can’t start, stop, tell the user the one thing to
-                        fix, and never write your own runner.
+                        You don’t need much to start. Harnesses look complicated because we usually see finished ones,
+                        with dozens of parts. If you begin with something tiny and only add a part when you run into the
+                        problem it solves, each part makes sense by the time you need it. So that’s the order I’ll go in.
                     </p>
 
-                    <h2>Everything passed and nothing was checked</h2>
+                    <h2>The loop</h2>
                     <p>
-                        This is the one I’d warn people about first. I ran a real Hadoop lab, and some cells were marked
-                        as passed while checking nothing at all, because of how Hadoop names its output files. A shell
-                        command in a notebook can print <code>No such file or directory</code> and the cell still counts
-                        as passed, since Python never raised an error. The Colab command-line tool was no help either. It
-                        exits with code 0, which normally means success, even when a cell crashes.
+                        The smallest version is about ten lines: read what the user typed, send it to the model, print
+                        the answer, repeat. A cheap model like Claude Haiku 5.5 is fine for this. Use it for a few
+                        minutes and you’ll run into two problems. Ask what’s in your project and it can’t see it. Close
+                        the program, open it again, and it has forgotten everything.
                     </p>
                     <p>
-                        So LabPilot ignores the exit code and looks at what each cell actually printed. Before a lab can
-                        be called finished, it also searches the output of the “passed” cells for this:
+                        Let’s take the first one. You give the model a tool for reading files, but that changes the shape
+                        of the program, because it might read one file, find something in there that sends it to a second
+                        file, and only then be ready to answer. So you need another loop inside the first. The outer loop
+                        waits for you. The inner loop calls the model, runs the tool it asked for, hands back the result,
+                        and keeps going until the model answers without asking for a tool.
                     </p>
-                    <p className="code-label">evaluate.py</p>
-                    <pre tabIndex={0} aria-label="List of error texts LabPilot searches for">{errorMarkers}</pre>
+                    <p className="code-label">agent.ts</p>
+                    <pre tabIndex={0} aria-label="Sketch of the agent loop in TypeScript">{loop}</pre>
                     <p>
-                        It’s a crude list and it will miss things. But if one of these turns up, the file is saved as{" "}
-                        <code>Partial</code> instead of <code>Completed</code>, with a note of what’s wrong. Every answer
-                        in the report also has to name the cell it came from, and that cell has to have passed. I don’t
-                        accept “done” from the agent on its own word. It isn’t lying when it gets this wrong; it saw
-                        “passed” and believed it, and I would have too.
-                    </p>
-
-                    <h2>It asked me a question and I’d left</h2>
-                    <p>
-                        On another lab, the agent asked me something partway through and carried on without waiting for
-                        the answer. Four minutes in, it reached the check that needs my yes before any files go to Colab,
-                        and there it sat, because I was away.
-                    </p>
-                    <p>
-                        The check did its job. It was just in the wrong place. If you start a job and walk off, a question
-                        in the middle is the same as a crash. Now the agent asks for everything in one message before it
-                        does any work, then ends its turn and waits. After the yes, it only comes back for things I alone
-                        can fix, like an expired sign-in.
-                    </p>
-                    <p>
-                        I wouldn’t do this for everything. If a step can’t be undone, I’d still want to be asked right
-                        before it happens, even if that means the job waits an hour. LabPilot avoids the problem by never
-                        submitting anything. You read the document and hand it in yourself.
+                        (This is a sketch and I haven’t run it. <code>callModel</code>, <code>runTools</code> and{" "}
+                        <code>budget</code> are yours to write.)
                     </p>
 
-                    <h2>My safety rule blocked the lab</h2>
+                    <h2>Tools</h2>
                     <p>
-                        I had a rule against deleting folders outside the workspace, and it blocked{" "}
-                        <code>rm -rf /content/hdfs</code>. That line came from the course’s own setup code, clearing its
-                        own folder on a Colab machine that gets thrown away afterwards. Nothing was in danger. I narrowed
-                        the rule to the places that matter: the root folder, home, system folders and whole drives.
+                        A tool is a normal function plus a description the model can read: its name, what it does and
+                        which arguments it takes. The model never runs the function. It replies with a name and some
+                        arguments, and your code finds the function and runs it. That detail matters, because it means
+                        your code always gets a chance to look at the request before anything happens.
                     </p>
                     <p>
-                        Matching text like this is a speed bump, and an agent that writes code can get around it without
-                        even trying to. What really protects my laptop is that the lab code doesn’t run on it. If you only
-                        have time for one of the two, get the code onto another machine.
-                    </p>
-
-                    <h2>The slow part was mine too</h2>
-                    <p>
-                        Nineteen small cells were taking 139 seconds on Colab. The cells themselves were quick, about a
-                        second each, but every call to Colab costs somewhere between 4 and 14 seconds before anything
-                        runs, and I was making 38 calls. Sending up to five cells per call brought it down to 33 seconds
-                        and 4 calls.
+                        For a coding agent, four tools go a long way: read a file, list a folder, write a file, and run a
+                        shell command. Keep them all in one array and throw an error if the model asks for one that
+                        doesn’t exist. Every tool call also has to be answered in the very next message, even when the
+                        tool failed. In that case the error text is the answer, and the model can often work out what
+                        went wrong from it.
                     </p>
                     <p>
-                        There was a catch, of course. Colab’s tool keeps running the remaining cells after one fails, so I
-                        had to add a guard that blanks out the rest of the batch. There’s also a limit on retries: three
-                        repairs per cell, then it stops and reports, so a broken cell can’t keep the agent busy all night.
+                        The tools you choose change how the agent behaves, too. Give it a way to write files and it may
+                        offer to create an <code>AGENTS.md</code> for your project, without you mentioning it.
                     </p>
 
-                    <h2>What I still don’t know</h2>
+                    <h2>Guardrails</h2>
                     <p>
-                        Quite a lot. My own status notes still list the ask-once flow as not yet tried on a full real run,
-                        and I haven’t checked LabPilot’s output against an instructor’s marking. The rule I trust least is
-                        “stop when you’re stuck”, because it’s only a sentence in a file and the agent is free to ignore
-                        it.
+                        Once it can write files and run commands, it can also do damage. You ask it to clean up a folder
+                        and it deletes something you wanted. Or it gets stuck and tries the same fix over and over, and
+                        you pay for every attempt.
                     </p>
                     <p>
-                        If you’ve found a better way to make an agent admit it’s stuck, please email me. I’d like to
-                        copy it.
+                        The second problem is easier, so do that first. Give each task a budget, for example 25 steps and
+                        300,000 tokens, and stop when either one runs out.
+                    </p>
+                    <p>
+                        For the first problem, keep a list of risky tools and have the harness ask you before it runs
+                        one. What should happen when you say no? Don’t end the program. Send the “no” back as the tool’s
+                        result, along with a note to ask what you’d like instead, and the model can change its plan. Some
+                        things should come back to you every single time, however good the model is: deleting{" "}
+                        <code>.git</code>, moving money, using a password.
+                    </p>
+                    <p>
+                        A list of tool names is weaker than it looks, though. The shell is one tool and it can do
+                        anything, so knowing that the agent wants to use “shell” tells you very little. Look at the actual
+                        command, limit which folders it can touch, run it in a sandbox if you can, and treat any tool you
+                        don’t recognise as a risky one.
+                    </p>
+
+                    <h2>Context and memory</h2>
+                    <p>
+                        The model doesn’t remember your conversation. Each time you send a message, the harness sends the
+                        whole conversation again, and that’s the only reason it seems to remember. This is fine for a
+                        while. Then it gets slower and more expensive, and at some point the model starts to lose track of
+                        what you told it at the beginning.
+                    </p>
+                    <p>
+                        There’s a simple way to notice when that happens. Tell the model to start every reply with a
+                        certain word, any word you like. When the word stops showing up, your early instructions aren’t
+                        getting through any more.
+                    </p>
+                    <p>
+                        So how do you keep the conversation small? Look at tool results first, because a single command
+                        can dump megabytes of text into it. If a result is too long, cut it and tell the model to ask for
+                        a smaller part.
+                    </p>
+                    <p>
+                        Next, turn on prompt caching. The harness still sends everything, but the part that hasn’t changed
+                        since the last call gets reused, and on Haiku 5.5 that part costs a tenth of the normal price. It
+                        only works if the beginning of the prompt is exactly the same each time, so don’t put something
+                        like the current time at the top. The cache also expires after five minutes by default (<Ext href={CACHING_DOCS}>docs</Ext>).
+                    </p>
+                    <p>
+                        Even with caching, a long conversation has to be shortened eventually. This is called compaction:
+                        the older messages are replaced with a summary. It’s tempting to wait until the model’s context
+                        window is nearly full, which on Haiku 5.5 means a million tokens. But its input price goes up five
+                        times once a prompt is over 100,000 tokens (<Ext href={PRICING_DOCS}>pricing</Ext>), so it’s
+                        better to compact at around 90,000. Claude’s API can handle both of these for you:
+                    </p>
+                    <pre tabIndex={0} aria-label="Claude API settings for caching and compaction">{contextSettings}</pre>
+                    <p>
+                        Compaction is still in beta, so check that <Ext href={COMPACTION_DOCS}>your model supports it</Ext>.
+                        And print the cost of every call while you’re building, otherwise you’re only guessing that this
+                        helps.
+                    </p>
+                    <p>
+                        That leaves the problem from the start, where closing the program wipes everything. The simplest
+                        fix is a file. The conversation is gone after a restart but files aren’t, so have the agent write
+                        down what it needs to know, and read it again next time.
+                    </p>
+
+                    <h2>Long jobs</h2>
+                    <p>
+                        Imagine an agent that gets each step right 99% of the time. That sounds great, but if the job
+                        takes 120 steps, all of them have to go right, and the chance of that is 0.99 multiplied by itself
+                        120 times. It comes out at about 30%.
+                    </p>
+                    <p>
+                        It works much better to split the job. One agent makes the plan and gives each part to a new agent
+                        that starts with an empty conversation, does that one part, and leaves a short note about what it
+                        did. The first agent reads the note before it starts the next part. If a part goes wrong, you
+                        repeat 12 steps and not 120.
+                    </p>
+                    <figure className="bars" aria-labelledby="phases-cap">
+                        <ul>
+                            {successRates.map((row) => (
+                                <li key={row.name} className={row.ours ? "ours" : undefined}>
+                                    <span className="name">{row.name}</span>
+                                    <span className="v">{row.value}%</span>
+                                    <span className="track" aria-hidden="true">
+                                        <span className="fill" style={{ width: `${row.value}%` }} />
+                                    </span>
+                                </li>
+                            ))}
+                        </ul>
+                        <figcaption id="phases-cap" className="post-cap">
+                            Chance of finishing a 120-step job when each step works 99% of the time. This is a calculation,
+                            not a benchmark.
+                        </figcaption>
+                    </figure>
+                    <p>
+                        Real life is messier than this sum. It assumes that mistakes don’t affect each other, and that the
+                        first agent notices when a part has failed. But the gap is big enough that I’d split any long job.
+                    </p>
+
+                    <h2>Other models and other jobs</h2>
+                    <p>
+                        Nothing in the loop is tied to one model. With Ollama you can point the same harness at a small
+                        model on your own laptop, like IBM’s Granite 4 tiny, and it’ll work offline, though you’ll notice
+                        that it’s weaker. It isn’t tied to coding either. If you want an agent that browses the web, swap
+                        the file tools for ones that open a page, read it and click on things, and rethink the guardrails.
+                        The loop and the context handling stay the same.
+                    </p>
+                    <p>
+                        This is also why I’d improve the harness before paying for a bigger model. A cheap model with good
+                        tools and a clean context can do more than you’d expect.
+                    </p>
+
+                    <h2>Do you have to build all of it?</h2>
+                    <p>
+                        No. Services like Claude Managed Agents run the loop, the compaction and the sandbox for you, and
+                        tools like Temporal, Inngest and Restate keep a long job alive through crashes and network
+                        problems. Those problems are the same for everyone, so buying makes sense. The tools, the
+                        approval rules, the budgets and the way a job gets split depend on what you’re making, and you’ll
+                        want to write those yourself.
+                    </p>
+                    <p>
+                        Whichever way you go, write some evals before other people use it. An eval can be as simple as a
+                        set of tasks that you run again after every change, to see if the agent got better or worse.
+                    </p>
+                    <p>
+                        And if you do build one, start with the ten lines. I’d love to hear which part broke first.
                     </p>
                 </div>
 
                 <footer className="post-foot">
                     <p>
-                        If you’d rather build a harness from an empty file, <Ext href={TALK_URL}>Tejas Kumar’s talk</Ext>{" "}
-                        does it one layer at a time. The first version of this post was based on it.
+                        Source: the ideas and the build order come from <Ext href={TALK_URL}>a talk by Tejas Kumar</Ext>.
+                        The success-rate calculation and the warnings are my additions.
                     </p>
                     <div className="links">
                         <Link href="/blog">← All posts</Link>

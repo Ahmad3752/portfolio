@@ -8,7 +8,7 @@
 - [CV (PDF)](https://ahmadjaved.vercel.app/ahmad_ali_.pdf)
 
 ## Blog
-- [Building effective agent harnesses](https://ahmadjaved.vercel.app/blog/agent-harnesses): what broke when a coding agent ran a real lab through LabPilot (his agent harness), and the fixes: sandbox access, false passes, when to ask for approval, delete rules, batching Colab calls
+- [Building effective agent harnesses](https://ahmadjaved.vercel.app/blog/agent-harnesses): how to build an effective AI agent harness from a small loop: tools, memory and context (caching, compaction), guardrails (budgets, approvals, sandboxing) and splitting long jobs between agents
 - [Teaching a camera to feed fish: AquaPense, part 1](https://ahmadjaved.vercel.app/blog/aquapense-part-1): YOLO11n fish detector (94.5% mAP50 on unseen footage), ESP32 water sensors, feed experiments
 - [Training on children's faces without collecting them](https://ahmadjaved.vercel.app/blog/federated-emotion-recognition): federated learning for facial emotion recognition across three simulated clinics (84.9% accuracy)
 

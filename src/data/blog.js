@@ -5,15 +5,15 @@ export const posts = [
     {
         slug: "agent-harnesses",
         title: "Building effective agent harnesses",
-        seoTitle: "Building effective agent harnesses: what broke in mine",
+        seoTitle: "How to build an effective agent harness",
         description:
-            "What went wrong when I let Codex run a real lab with my agent harness, LabPilot: made-up scripts, cells that passed but checked nothing, and the fixes.",
+            "How to build an AI agent harness, starting from a ten-line loop: tools, guardrails, context and memory, and how to split up long jobs.",
         date: "2026-12-29",
         updated: "2026-12-30",
-        readTime: "5 min read",
+        readTime: "7 min read",
         summary:
-            "The first time I let Codex run my lab tool on a real lab, it took 35 minutes and I had to type five commands myself. What went wrong in the code around the model, and what I changed.",
-        tags: ["AI agents", "Agent harness", "Claude Code", "Python"],
+            "If you ask a language model to delete a file, nothing happens. Some other program has to run the command. How to write that program, starting from a ten-line loop and adding tools, guardrails and memory as you need them.",
+        tags: ["AI agents", "Agent harness", "Claude API", "TypeScript"],
     },
     {
         slug: "aquapense-part-1",
