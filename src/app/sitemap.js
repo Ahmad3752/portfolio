@@ -6,7 +6,7 @@ import { SITE_URL } from "@/lib/seo";
 // are added automatically. lastModified tells search engines which pages changed, so they
 // re-crawl those first: update a project's `updated` date, and SITE_UPDATED / HIRE_UPDATED below
 // when the home or hire page changes.
-const SITE_UPDATED = "2026-12-21";
+const SITE_UPDATED = "2026-12-30";
 const HIRE_UPDATED = "2026-12-21";
 export default function sitemap() {
     return [

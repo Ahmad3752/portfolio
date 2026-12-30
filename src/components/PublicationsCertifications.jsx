@@ -157,10 +157,18 @@ export default function PublicationsCertifications() {
           <a
             href="https://github.com/Ahmad3752"
             target="_blank"
-            rel="noopener noreferrer"
+            rel="me noopener noreferrer"
             className="hover:text-red-400 transition-colors"
           >
             github.com/Ahmad3752
+          </a>
+          <a
+            href="https://www.linkedin.com/in/ahmad-ali-javed"
+            target="_blank"
+            rel="me noopener noreferrer"
+            className="hover:text-red-400 transition-colors"
+          >
+            linkedin.com/in/ahmad-ali-javed
           </a>
         </div>
       </motion.div>

@@ -19,5 +19,5 @@
 - [TALASH](https://ahmadjaved.vercel.app/projects/talash): AI CV processing and candidate evaluation ([code](https://github.com/Ahmad3752/Talash))
 
 ## Profiles
-- [GitHub](https://github.com/Ahmad3752)
-- [LinkedIn](https://www.linkedin.com/in/ahmad-ali-javed)
+- [GitHub: Ahmad3752](https://github.com/Ahmad3752): the official GitHub account of Ahmad Ali Javed
+- [LinkedIn: ahmad-ali-javed](https://www.linkedin.com/in/ahmad-ali-javed): the official LinkedIn profile of Ahmad Ali Javed
